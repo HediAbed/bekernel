@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Open at login
+Exec=/usr/local/libexec/desktop/open-at-login
+NoDisplay=true

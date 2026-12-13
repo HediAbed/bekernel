@@ -1,0 +1,96 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: bekernel <bekernel@localhost>
+Date: Sun, 27 Dec 2026 01:08:46 +0100
+Subject: [PATCH] wasm: enable the container options in the single-CPU kernel
+
+If the browser reports fewer than four CPUs, the page starts the single-CPU
+kernel. The cgroup v2 memory and CPU controllers, the device filter that
+runc loads, and several netfilter options were enabled only in the SMP
+kernel, and containers did not work with the single-CPU kernel.
+
+Enable these options in both kernels. The cpuset controller depends on SMP
+and remains in the SMP configuration.
+---
+ arch/wasm/configs/kw_defconfig  | 24 ++++++++++++++++++++++++
+ arch/wasm/configs/kw_smp.config | 28 +---------------------------
+ 2 files changed, 25 insertions(+), 27 deletions(-)
+
+diff --git a/arch/wasm/configs/kw_defconfig b/arch/wasm/configs/kw_defconfig
+index 5af47241e0d22cd85de434ea73fd1d1572452561..1744e0e23b58a19962b1cd1a40ddac4864cca93f 100644
+--- a/arch/wasm/configs/kw_defconfig
++++ b/arch/wasm/configs/kw_defconfig
+@@ -11,6 +11,15 @@ CONFIG_CGROUP_PIDS=y
+ CONFIG_NAMESPACES=y
+ # unshare -r, bubblewrap, rootless tools, the Chromium sandbox
+ CONFIG_USER_NS=y
++# container runtimes (docker, podman, k3s): the cgroup v2 memory and CPU
++# controllers with CPU limits; a bpf(2) for runc's device filter only
++# (BPF_CGDEV_ONLY: BPF_SYSCALL and cgroup BPF would cost 330 KB gzip more);
++# keys (the kubelet sets kernel.keys sysctls)
++CONFIG_MEMCG=y
++CONFIG_CGROUP_SCHED=y
++CONFIG_CFS_BANDWIDTH=y
++CONFIG_BPF_CGDEV_ONLY=y
++CONFIG_KEYS=y
+ # /proc/PID/task/TID/children, map_files; CRIU
+ CONFIG_CHECKPOINT_RESTORE=y
+ # /proc/pressure (systemd-oomd), /proc/PID/io (iotop, htop)
+@@ -74,6 +83,21 @@ CONFIG_NETFILTER_XT_MATCH_CONNTRACK=y
+ # conntrack and NAT hash tables of 8 KiB each instead of 1/16384 of RAM
+ # per table (512 KiB each above 1 GiB); nf_conntrack_max 8192
+ CONFIG_NF_CONNTRACK_HASHSIZE=1024
++# a bridge whose traffic iptables sees and what kube-proxy, flannel and the
++# kubelet ask of iptables-nft (the statistic match spreads a service over its
++# endpoints: without it, one service with two fails every rule kube-proxy
++# loads); nft's ct and masq; the conntrack table in /proc/net/nf_conntrack;
++# VXLAN, flannel's default backend across machines
++CONFIG_BRIDGE_NETFILTER=y
++CONFIG_IP_NF_IPTABLES=y
++CONFIG_IP_NF_TARGET_REJECT=y
++CONFIG_NETFILTER_XT_MARK=y
++CONFIG_NETFILTER_XT_MATCH_COMMENT=y
++CONFIG_NETFILTER_XT_MATCH_STATISTIC=y
++CONFIG_NFT_CT=y
++CONFIG_NFT_MASQ=y
++CONFIG_NF_CONNTRACK_PROCFS=y
++CONFIG_VXLAN=y
+ # policy routing (ip rule, more than one table): tailscale's table 52,
+ # source-based routes
+ CONFIG_IP_ADVANCED_ROUTER=y
+diff --git a/arch/wasm/configs/kw_smp.config b/arch/wasm/configs/kw_smp.config
+index 9877c7d96f2c10e5d611e4d2a2032530d0e082c8..bd6392af26d6be933e19aa8628b599436d723af7 100644
+--- a/arch/wasm/configs/kw_smp.config
++++ b/arch/wasm/configs/kw_smp.config
+@@ -2,31 +2,5 @@
+ # One wasm instance per CPU on a shared memory; see arch/wasm/Kconfig, SMP.
+ CONFIG_SMP=y
+ CONFIG_NR_CPUS=16
+-
+-# A Kubernetes node (k3s refuses to start without cpuset, which needs SMP),
+-# so only this kernel pays for it (+128 KB gzip, 8 bytes of struct page per
+-# page for MEMCG: 4 MiB at 2 GiB): the cgroup v2 memory, CPU and cpuset
+-# controllers with CPU limits; a bpf(2) for runc's device filter only
+-# (BPF_CGDEV_ONLY: BPF_SYSCALL and cgroup BPF would cost 330 KB gzip more);
+-# keys (the kubelet sets kernel.keys sysctls); a bridge whose traffic
+-# iptables sees and what kube-proxy, flannel and the kubelet ask of
+-# iptables-nft (the statistic match spreads a service over its endpoints:
+-# without it, one service with two fails every rule kube-proxy loads); nft's
+-# ct and masq; the conntrack table in /proc/net/nf_conntrack; VXLAN,
+-# flannel's default backend across machines
+-CONFIG_MEMCG=y
+-CONFIG_CGROUP_SCHED=y
+-CONFIG_CFS_BANDWIDTH=y
++# k3s refuses to start without cpuset, which needs SMP
+ CONFIG_CPUSETS=y
+-CONFIG_BPF_CGDEV_ONLY=y
+-CONFIG_KEYS=y
+-CONFIG_BRIDGE_NETFILTER=y
+-CONFIG_IP_NF_IPTABLES=y
+-CONFIG_IP_NF_TARGET_REJECT=y
+-CONFIG_NETFILTER_XT_MARK=y
+-CONFIG_NETFILTER_XT_MATCH_COMMENT=y
+-CONFIG_NETFILTER_XT_MATCH_STATISTIC=y
+-CONFIG_NFT_CT=y
+-CONFIG_NFT_MASQ=y
+-CONFIG_NF_CONNTRACK_PROCFS=y
+-CONFIG_VXLAN=y

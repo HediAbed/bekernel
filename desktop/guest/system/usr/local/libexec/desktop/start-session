@@ -1,0 +1,119 @@
+#!/bin/sh
+set -u
+
+. /usr/local/libexec/desktop/settings.sh
+
+as_session_user=$libexec/run-as-user
+display_follow=$libexec/follow-display-size
+clipboard_share=$libexec/share-clipboard
+compositor_ready_polls=240
+stop_grace_polls=20
+live_process_states=D,R,S,T,t
+zombie_state=Z
+restart_delay_min_s=2
+restart_delay_max_s=60
+restart_backoff_factor=2
+stable_session_s=60
+wayland_socket=$session_runtime_dir/$wayland_display
+
+session_pid=
+helper_pids=
+sleep_pid=
+restart_delay_s=$restart_delay_min_s
+
+prepare() {
+	install -d -m 0700 -o "$session_user" -g "$session_user" "$session_runtime_dir"
+	"$as_session_user" sh -c '
+		rm -rf "$1" "$1.lock"
+		[ ! -e "$2" ] || mv -f "$2" "$2.old"
+		install -m 0600 /dev/null "$2"
+	' prepare "$wayland_socket" "$session_log"
+}
+
+start_as_user() {
+	setsid "$as_session_user" sh -c 'log=$1; shift; exec "$@" >>"$log" 2>&1 </dev/null' start "$session_log" "$@" &
+}
+
+start_session() {
+	cd "$session_home" || return 1
+	start_as_user dbus-run-session -- startxfce4 --wayland
+	session_pid=$!
+	poll=0
+	while [ "$poll" -lt "$compositor_ready_polls" ]; do
+		[ -S "$wayland_socket" ] && return 0
+		kill -0 "$session_pid" 2>/dev/null || return 1
+		sleep "$poll_interval_s"
+		poll=$((poll + 1))
+	done
+	return 1
+}
+
+run_session() {
+	for helper in "$display_follow" "$clipboard_share"; do
+		start_as_user env WAYLAND_DISPLAY="$wayland_display" "$helper"
+		helper_pids="$helper_pids $!"
+	done
+	started_at=$(date +%s)
+	wait "$session_pid"
+	[ $(($(date +%s) - started_at)) -lt "$stable_session_s" ] || restart_delay_s=$restart_delay_min_s
+}
+
+group_alive() {
+	kill -0 "-$1" 2>/dev/null || return 1
+	leader_state=
+	read -r _ _ leader_state _ 2>/dev/null </proc/"$1"/stat
+	[ "$leader_state" = "$zombie_state" ] || return 0
+	pgrep --pgroup "$1" --runstates "$live_process_states" >/dev/null
+}
+
+any_group_alive() {
+	for group in $session_pid $helper_pids; do
+		group_alive "$group" && return 0
+	done
+	return 1
+}
+
+signal_groups() {
+	for group in $session_pid $helper_pids; do
+		kill "-$1" "-$group" 2>/dev/null
+	done
+}
+
+stop_session() {
+	signal_groups TERM
+	poll=0
+	while any_group_alive && [ "$poll" -lt "$stop_grace_polls" ]; do
+		sleep "$poll_interval_s"
+		poll=$((poll + 1))
+	done
+	signal_groups KILL
+	for leader in $session_pid $helper_pids; do
+		wait "$leader" 2>/dev/null
+	done
+	session_pid=
+	helper_pids=
+}
+
+back_off() {
+	sleep "$restart_delay_s" &
+	sleep_pid=$!
+	wait "$sleep_pid"
+	sleep_pid=
+	restart_delay_s=$((restart_delay_s * restart_backoff_factor))
+	[ "$restart_delay_s" -le "$restart_delay_max_s" ] || restart_delay_s=$restart_delay_max_s
+}
+
+shut_down() {
+	[ -z "$sleep_pid" ] || kill "$sleep_pid" 2>/dev/null
+	stop_session
+	exit 0
+}
+
+trap shut_down TERM INT
+
+while :; do
+	prepare
+	start_session && run_session
+	stop_session
+	back_off
+done

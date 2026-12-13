@@ -1,0 +1,24 @@
+[package]
+name = "kwemu-exec"
+edition.workspace = true
+rust-version.workspace = true
+version.workspace = true
+license = "GPL-2.0-or-later"
+publish.workspace = true
+
+[lib]
+crate-type = ["rlib"]
+
+[features]
+testing = []
+
+[dependencies]
+kwemu-state = { path = "../state" }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+kwemu-frozen = { path = "../frozen" }
+kwemu-exec = { path = ".", features = ["testing"] }
+kwemu-state = { path = "../state", features = ["specification"] }

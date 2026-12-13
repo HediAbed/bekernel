@@ -1,0 +1,84 @@
+#!/usr/bin/perl
+use strict;
+use warnings;
+use Errno qw(ENOBUFS);
+use Socket qw(SOCK_DGRAM);
+
+use constant {
+	NETLINK_FAMILY => 16,
+	KOBJECT_UEVENT_PROTOCOL => 15,
+	KERNEL_EVENT_GROUP => 1,
+	ANY_PORT => 0,
+	NO_PADDING => 0,
+	SOCKADDR_NETLINK_LAYOUT => "S S L L",
+	MESSAGE_BYTES => 8192,
+	NO_FLAGS => 0,
+	CONNECTOR_GLOB => "/sys/class/drm/card*-*",
+	CONNECTED => "connected",
+	SETTLE_POLLS => 50,
+	STARTUP_ATTEMPTS => 1,
+	SETTLE_POLL_S => 0.1,
+};
+
+sub read_first_line {
+	my ($path) = @_;
+	open(my $file, "<", $path) or return "";
+	my $line = <$file> // "";
+	chomp $line;
+	return $line;
+}
+
+sub kernel_preferred_modes {
+	my %modes;
+	for my $connector (glob(CONNECTOR_GLOB)) {
+		next unless read_first_line("$connector/status") eq CONNECTED;
+		my ($name) = $connector =~ m{/card\d+-([^/]+)$} or next;
+		my $mode = read_first_line("$connector/modes");
+		$modes{$name} = $mode if $mode ne "";
+	}
+	return %modes;
+}
+
+sub compositor_current_modes {
+	my (%modes, $output);
+	for (`wlr-randr`) {
+		$output = $1 if /^(\S+) "/;
+		$modes{$output} = $1 if defined $output && /^\s+(\d+x\d+) px,.*\bcurrent\b/;
+	}
+	return %modes;
+}
+
+sub pending_modes {
+	my %current = compositor_current_modes();
+	my %preferred = kernel_preferred_modes();
+	return map { ($current{$_} // "") eq $preferred{$_} ? () : ($_ => $preferred{$_}) } keys %preferred;
+}
+
+sub apply_preferred_modes {
+	my ($attempts) = @_;
+	for (1 .. $attempts) {
+		my %pending = pending_modes();
+		my $failed = grep { system("wlr-randr", "--output", $_, "--custom-mode", $pending{$_}) != 0 } keys %pending;
+		return if %pending && !$failed;
+		select(undef, undef, undef, SETTLE_POLL_S);
+	}
+}
+
+sub is_display_hotplug {
+	my ($message) = @_;
+	my %event = map { split /=/, $_, 2 } grep { /=/ } split /\0/, $message;
+	return ($event{SUBSYSTEM} // "") eq "drm" && ($event{HOTPLUG} // "") eq "1";
+}
+
+socket(my $uevents, NETLINK_FAMILY, SOCK_DGRAM, KOBJECT_UEVENT_PROTOCOL) or die "uevent socket: $!\n";
+bind($uevents, pack(SOCKADDR_NETLINK_LAYOUT, NETLINK_FAMILY, NO_PADDING, ANY_PORT, KERNEL_EVENT_GROUP)) or die "uevent bind: $!\n";
+
+apply_preferred_modes(STARTUP_ATTEMPTS);
+while (1) {
+	if (defined recv($uevents, my $message, MESSAGE_BYTES, NO_FLAGS)) {
+		apply_preferred_modes(SETTLE_POLLS) if is_display_hotplug($message);
+		next;
+	}
+	die "uevent receive: $!\n" unless $! == ENOBUFS;
+	apply_preferred_modes(SETTLE_POLLS);
+}

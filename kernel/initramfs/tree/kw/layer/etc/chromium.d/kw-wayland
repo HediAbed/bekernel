@@ -1,0 +1,4 @@
+[ -z "${WAYLAND_DISPLAY:-}" ] || CHROMIUM_FLAGS="$CHROMIUM_FLAGS --ozone-platform=wayland"
+if [ -c /dev/dri/renderD128 ] && ! ls /usr/lib/*-linux-gnu/libEGL.so.1 >/dev/null 2>&1; then
+	echo "chromium: no Mesa EGL, so no GPU rendering; for it: sudo apt-get install libegl1 libegl-mesa0" >&2
+fi

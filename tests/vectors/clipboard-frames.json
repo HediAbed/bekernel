@@ -1,0 +1,21 @@
+{
+	"limit": 1048576,
+	"encode": [
+		{ "name": "ascii", "text": "hi", "hex": "020000006869" },
+		{ "name": "two and three byte characters", "text": "aé日", "hex": "0600000061c3a9e697a5" },
+		{ "name": "a byte order mark is kept", "text": "\ufeffb", "hex": "04000000efbbbf62" }
+	],
+	"decode": [
+		{ "name": "a whole text frame", "hex": "0600000061c3a9e697a5", "frames": [{ "kind": "text", "text": "aé日" }] },
+		{ "name": "a frame put together from one byte at a time", "hex": "0600000061c3a9e697a5", "chunk": 1, "frames": [{ "kind": "text", "text": "aé日" }] },
+		{
+			"name": "several frames in one chunk",
+			"hex": "050000006669727374010000007800000000",
+			"frames": [{ "kind": "text", "text": "first" }, { "kind": "text", "text": "x" }, { "kind": "applied" }]
+		},
+		{ "name": "a frame without text is the confirmation", "hex": "00000000", "frames": [{ "kind": "applied" }] },
+		{ "name": "a byte order mark is kept", "hex": "04000000efbbbf62", "frames": [{ "kind": "text", "text": "\ufeffb" }] },
+		{ "name": "a frame announcing more than the limit", "hex": "01001000", "error": "oversized" },
+		{ "name": "a frame that is not UTF-8", "hex": "02000000c328", "error": "not_utf8" }
+	]
+}

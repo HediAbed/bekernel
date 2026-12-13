@@ -1,0 +1,49 @@
+version = 1
+
+[[annotations]]
+path = "**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Hedi Abed"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["emulator/**", "proofs/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Hedi Abed"
+SPDX-License-Identifier = "GPL-2.0-or-later"
+
+[[annotations]]
+path = ["kernel/initramfs/**", "kernel/build/*.sh", "kernel/build/Dockerfile"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 Hedi Abed", "2026 Pooya Parsa <pooya@pi0.io>"]
+SPDX-License-Identifier = "GPL-2.0-or-later"
+
+[[annotations]]
+path = "kernel/build/fake-llvm/**"
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 Hedi Abed", "Joel Severin"]
+SPDX-License-Identifier = "GPL-2.0-only"
+
+[[annotations]]
+path = "kernel/patches/linux/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The authors of the Linux kernel and of the patches"
+SPDX-License-Identifier = "GPL-2.0-only"
+
+[[annotations]]
+path = "kernel/linker/**"
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 Hedi Abed", "The LLVM Project contributors"]
+SPDX-License-Identifier = "Apache-2.0 WITH LLVM-exception"
+
+[[annotations]]
+path = "kernel/bekernel.wasm"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Hedi Abed and the authors of the parts listed in LICENSE"
+SPDX-License-Identifier = "GPL-2.0-only"
+
+[[annotations]]
+path = "kernel/parts/initramfs.cpio"
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 Hedi Abed", "2026 Pooya Parsa <pooya@pi0.io>", "The BusyBox authors"]
+SPDX-License-Identifier = "GPL-2.0-or-later AND GPL-2.0-only"

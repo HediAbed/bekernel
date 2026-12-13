@@ -1,0 +1,14 @@
+[package]
+name = "kernel-image"
+edition.workspace = true
+rust-version.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+sha2.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,1 @@
+export LIBGL_KOPPER_DISABLE=1

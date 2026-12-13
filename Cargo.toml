@@ -1,0 +1,79 @@
+[workspace]
+resolver = "3"
+members = ["tools/*", "devices/*", "emulator/*", "host/core", "host/browser", "host/machine", "host/cpu", "host/page", "host/worklet", "host/tests", "proofs/*/kani"]
+exclude = ["emulator/layout"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.100"
+version = "0.1.0"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+kernel-abi = { path = "tools/kernel-abi" }
+kernel-image = { path = "tools/kernel-image" }
+build-record = { path = "tools/build-record" }
+device-kit = { path = "devices/kit" }
+host-core = { package = "bekernel-host-core", path = "host/core" }
+host-browser = { package = "bekernel-host-browser", path = "host/browser" }
+host-page = { package = "bekernel-host-page", path = "host/page", default-features = false }
+host-machine = { package = "bekernel-host-machine", path = "host/machine", default-features = false }
+clap = { version = "4.6.10", features = ["derive"] }
+oxc = { version = "0.161.0", features = ["semantic", "ast_visit"] }
+ra-ap-rustc_lexer = "0.186.0"
+rustix = { version = "=1.1.6", default-features = false, features = ["std", "process"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+miniz_oxide = "0.9.1"
+signal-hook = "=0.4.6"
+base64 = "=0.22.1"
+sha2 = "0.11.3"
+tempfile = "3.27.0"
+thiserror = "2.0.21"
+toml = "1.2.3"
+wasmparser = "0.263.0"
+wat = "1.263.0"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+missing_debug_implementations = "deny"
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(kani)"] }
+
+[workspace.lints.clippy]
+pedantic = { level = "deny", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
+[profile.vm]
+inherits = "release"
+lto = false
+codegen-units = 16
+
+[profile.dev.package.xtask]
+opt-level = 2
+
+[profile.dev.package.cranelift-codegen]
+opt-level = 3
+
+[profile.dev.package.regalloc2]
+opt-level = 3
+
+[profile.dev.package.wasmtime-internal-cranelift]
+opt-level = 3
+
+[profile.dev.package.wasmparser]
+opt-level = 3

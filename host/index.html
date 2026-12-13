@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="color-scheme" content="dark" />
+		<meta name="description" content="Debian 13 desktop with Xfce in the browser" />
+		<title>Xfce · bekernel</title>
+		<link rel="icon" href="./host/page/favicon.svg" type="image/svg+xml" />
+		<link rel="stylesheet" href="./host/page/style.css" />
+		<script type="module" src="./host/loader/start.js?host=page.wasm&amp;worklet=worklet.wasm"></script>
+	</head>
+	<body>
+		<main class="screen">
+			<canvas id="display" class="display" tabindex="0" aria-label="Xfce desktop"></canvas>
+			<section id="boot" class="boot" role="status" aria-live="polite">
+				<h1 class="boot-title">Xfce</h1>
+				<p id="boot-message" class="boot-message">Checking the browser</p>
+				<progress id="boot-progress" class="boot-progress" max="1"></progress>
+				<ul id="boot-details" class="boot-details" hidden></ul>
+				<button id="boot-action" class="boot-action" type="button" hidden></button>
+			</section>
+		</main>
+	</body>
+</html>

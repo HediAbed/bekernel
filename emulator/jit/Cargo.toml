@@ -1,0 +1,27 @@
+[package]
+name = "kwemu-jit"
+edition.workspace = true
+rust-version.workspace = true
+version.workspace = true
+license = "GPL-2.0-or-later"
+publish.workspace = true
+
+[lib]
+crate-type = ["rlib"]
+
+[features]
+kernel = []
+multi-cpu = []
+
+[dependencies]
+kwemu-decode = { path = "../decode" }
+kwemu-exec = { path = "../exec" }
+kwemu-mmu = { path = "../mmu" }
+kwemu-state = { path = "../state" }
+
+[dev-dependencies]
+kwemu-frozen = { path = "../frozen" }
+kwemu-mmu = { path = "../mmu", features = ["testing", "jit-counters"] }
+
+[lints]
+workspace = true

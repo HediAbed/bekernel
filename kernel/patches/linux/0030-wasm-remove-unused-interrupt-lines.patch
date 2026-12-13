@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: bekernel <bekernel@localhost>
+Date: Sun, 6 Dec 2026 09:24:44 +0100
+Subject: [PATCH] wasm: remove unused interrupt lines
+
+bekernel does not include the drivers for the interrupt lines 7 (kwshm),
+12 (kwserial), 13 (kwusb), and 14 (kwbt). Remove these lines. The numbers
+of the other lines do not change, because the host raises interrupts by
+number.
+---
+ arch/wasm/include/asm/irq.h | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/arch/wasm/include/asm/irq.h b/arch/wasm/include/asm/irq.h
+index b28ecdcad2e079165ff6944dd463ce85fa4ba48d..788cee690dcce426c28915ef76a08aeb6e9fc7b3 100644
+--- a/arch/wasm/include/asm/irq.h
++++ b/arch/wasm/include/asm/irq.h
+@@ -12,14 +12,10 @@
+ #define WASM_IRQ_SYNC			4	/* host: write back all filesystems */
+ #define WASM_IRQ_INPUT			5	/* host: kwinput events queued */
+ #define WASM_IRQ_VSOCK			6	/* host: kwvsock packets queued, or room again */
+-#define WASM_IRQ_SHM			7	/* host: kwshm requests queued */
+ #define WASM_IRQ_SNAPSHOT		8	/* host: park every task, then wasm_snapshot_point() */
+ #define WASM_IRQ_PROFILE		9	/* host: take a time sample (prof.c), set in every CPU's word */
+ #define WASM_IRQ_VIRTIO			10	/* host: kwvirtio used buffers or a config change */
+ #define WASM_IRQ_DROP_CACHES		11	/* host: with WASM_IRQ_SNAPSHOT, drop the caches first (park.c) */
+-#define WASM_IRQ_SERIAL			12	/* host: a kwserial port has events (data, room, signals, errors) */
+-#define WASM_IRQ_USB			13	/* host: kwusb transfers completed, or a port changed */
+-#define WASM_IRQ_BT			14	/* host: kwbt packets received, room to send, or a controller attached or detached */
+ 
+ /*
+  * SMP: inter-processor interrupts are bits of the target CPU's pending word

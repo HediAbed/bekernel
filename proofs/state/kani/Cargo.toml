@@ -1,0 +1,13 @@
+[package]
+name = "kwemu-state-proofs"
+edition.workspace = true
+rust-version.workspace = true
+version.workspace = true
+license = "GPL-2.0-or-later"
+publish.workspace = true
+
+[lib]
+crate-type = ["rlib"]
+
+[lints]
+workspace = true

@@ -1,0 +1,15 @@
+pub const FORMATTING: &str = "Rust formatting";
+pub const LINTS: &str = "Rust lints";
+pub const DEVICE_LINTS: &str = "WebAssembly lints of the devices";
+pub const UNIT_TESTS: &str = "Rust unit tests";
+pub const REPOSITORY_RULES: &str = "repository rules";
+pub const DEPENDENCY_POLICY: &str = "dependency licences and sources";
+pub const HOST_BUILD: &str = "browser code without top-level await";
+pub const DEVICE_TESTS: &str = "device tests";
+pub const KERNEL_IMPORTS: &str = "kernel imports";
+pub const KERNEL_BUILD_ID: &str = "kernel build ID";
+pub const KERNEL_SOURCES: &str = "kernel source checksums";
+pub const KERNEL_CHECKSUMS: &str = "kernel checksums";
+pub const ABI_RECORDS: &str = "kernel ABI records";
+pub const IMAGE_BOOTS: &str = "desktop image starts";
+pub const LOADER_INTERFACE: &str = "loader interface";

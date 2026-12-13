@@ -1,0 +1,32 @@
+[package]
+name = "kwemu-executor"
+edition.workspace = true
+rust-version.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["rlib"]
+
+[features]
+multi-cpu = ["kwemu-interp/multi-cpu", "kwemu-jit/multi-cpu"]
+
+[dependencies]
+kwemu-decode = { path = "../decode" }
+kwemu-exec = { path = "../exec" }
+kwemu-interp = { path = "../interp" }
+kwemu-jit = { path = "../jit" }
+kwemu-mmu = { path = "../mmu", features = ["testing", "jit-counters"] }
+kwemu-state = { path = "../state" }
+wasmtime = { version = "=51.0.2", default-features = false, features = [
+    "async",
+    "cranelift",
+    "parallel-compilation",
+    "runtime",
+    "std",
+    "threads",
+] }
+
+[lints]
+workspace = true

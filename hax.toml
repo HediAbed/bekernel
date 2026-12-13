@@ -1,0 +1,13 @@
+[tools]
+aeneas = "build-2b9e3ea"
+charon = "nightly-2026.10.31"
+
+[versions]
+lean = "leanprover/lean4:v4.35.0"
+hax-lean-lib = "v0.3.41"
+
+[scenario.state]
+backend = "lean"
+package = "kwemu-state"
+output-dir = "../../proofs/state/lean"
+include = ["kwemu_state::field::sign_extend", "kwemu_state::operand::rotate_element"]

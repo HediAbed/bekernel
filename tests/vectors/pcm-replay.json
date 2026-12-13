@@ -1,0 +1,39 @@
+{
+	"blockFrames": 128,
+	"tailMs": 200,
+	"sampleValue": 8000,
+	"cases": [
+		{
+			"name": "a steady supply that ends with the stream stopping",
+			"groups": [
+				{ "fromMs": 0, "count": 200, "everyMs": 10, "frames": 480, "playing": true },
+				{ "fromMs": 2000, "count": 1, "everyMs": 0, "frames": 0, "playing": false }
+			],
+			"expected": { "starved": 0, "active": 96021, "underruns": 0 }
+		},
+		{
+			"name": "a supply cut short while the stream plays",
+			"groups": [{ "fromMs": 0, "count": 1, "everyMs": 0, "frames": 4800, "playing": true }],
+			"expected": { "starved": 4955, "active": 9728, "underruns": 1 }
+		},
+		{
+			"name": "a gap in the middle of a steady supply",
+			"groups": [
+				{ "fromMs": 0, "count": 100, "everyMs": 10, "frames": 480, "playing": true },
+				{ "fromMs": 1300, "count": 100, "everyMs": 10, "frames": 480, "playing": true },
+				{ "fromMs": 3000, "count": 1, "everyMs": 0, "frames": 0, "playing": false }
+			],
+			"expected": { "starved": 46572, "active": 142592, "underruns": 2 }
+		},
+		{
+			"name": "a stream that has already stopped is played out without an underrun",
+			"groups": [{ "fromMs": 0, "count": 1, "everyMs": 0, "frames": 1920, "playing": false }],
+			"expected": { "starved": 0, "active": 1920, "underruns": 0 }
+		},
+		{
+			"name": "a supply too short to prime the player never starts it",
+			"groups": [{ "fromMs": 0, "count": 1, "everyMs": 0, "frames": 480, "playing": true }],
+			"expected": { "starved": 0, "active": 0, "underruns": 0 }
+		}
+	]
+}

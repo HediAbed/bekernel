@@ -1,0 +1,6 @@
+if [ -z "${_kw_sh-}" ] && ! { [ -n "${BASH_VERSION-}" ] && shopt -q login_shell; }; then
+	for _kw in /etc/profile.d/kw-*.sh; do
+		[ -r "$_kw" ] && . "$_kw"
+	done
+	unset _kw
+fi

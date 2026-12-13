@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: bekernel <bekernel@localhost>
+Date: Sun, 6 Dec 2026 09:24:58 +0100
+Subject: [PATCH] wasm: add the model name to /proc/cpuinfo
+
+On arm64, /proc/cpuinfo does not contain a "model name" line. Programs
+that display the CPU, such as lscpu and the About dialog of Xfce, do not
+show a name. Add a "model name" line for the emulated ARMv8 CPU. The other
+lines do not change.
+---
+ arch/wasm/kernel/cpu.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/arch/wasm/kernel/cpu.c b/arch/wasm/kernel/cpu.c
+index ef54fc24620af1365e5ce152b7355dc61c7ae6a3..664651257c12df7659394bb32b406f5c1d2513f0 100644
+--- a/arch/wasm/kernel/cpu.c
++++ b/arch/wasm/kernel/cpu.c
+@@ -173,6 +173,7 @@ static int c_show(struct seq_file *m, void *v)
+ 
+ 	/* arm64's format (arch/arm64/kernel/cpuinfo.c), for kwemu's MIDR_EL1. */
+ 	seq_printf(m, "processor\t: %lu\n", cpu_id);
++	seq_puts(m, "model name\t: bekernel emulated ARMv8 (aarch64)\n");
+ 	seq_printf(m, "BogoMIPS\t: %lu.%02lu\n",
+ 		   loops_per_jiffy / (500000UL / HZ),
+ 		   loops_per_jiffy / (5000UL / HZ) % 100);

@@ -1,0 +1,19 @@
+#!/run/kw-lower/bin/busybox sh
+PATH=/run/kw-lower/bin
+mountpoint -q /data || exit 0
+sync
+if [ "$(sed -n 's/^upper=//p' /run/kw-base 2>/dev/null)" = data ]; then
+	mount -o remount,ro / 2>/dev/null
+	if mount -o remount,ro /data; then
+		echo "kw-shutdown: /data is clean (read-only under the overlay root)"
+	else
+		echo "kw-shutdown: /data is busy"
+	fi
+elif umount /data; then
+	echo "kw-shutdown: /data is clean"
+elif mount -o remount,ro /data; then
+	echo "kw-shutdown: /data is busy, remounted read-only"
+else
+	echo "kw-shutdown: /data is busy"
+fi
+exit 0

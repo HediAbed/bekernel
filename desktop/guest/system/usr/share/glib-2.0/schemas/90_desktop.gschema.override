@@ -1,0 +1,13 @@
+[org.gnome.desktop.interface]
+gtk-theme='Greybird-dark'
+icon-theme='elementary-xfce-dark'
+cursor-theme='Adwaita'
+cursor-size=24
+font-name='DejaVu Sans 10'
+monospace-font-name='DejaVu Sans Mono 10'
+color-scheme='prefer-dark'
+enable-animations=false
+cursor-blink=false
+
+[org.gnome.desktop.wm.preferences]
+button-layout='menu:minimize,maximize,close'

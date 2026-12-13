@@ -1,0 +1,73 @@
+MIT License
+
+Copyright (c) 2026 Hedi Abed
+Copyright (c) 2026 Pooya Parsa <pooya@pi0.io> (files derived from unkernel)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+END OF TERMS AND CONDITIONS
+
+Licences of the individual parts
+
+The MIT licence above applies to all files in this repository, except for
+the parts in the following table. The directory LICENSES contains the full
+licence texts, and REUSE.toml contains the same information in
+machine-readable form.
+
+  Part                                                   Licence
+  -----------------------------------------------------  ----------------------------------
+  emulator/, proofs/                                     GPL-2.0-or-later
+  kernel/initramfs/                                      GPL-2.0-or-later
+  kernel/build/*.sh, kernel/build/Dockerfile             GPL-2.0-or-later
+  kernel/build/fake-llvm/                                GPL-2.0-only
+  kernel/patches/linux/                                  GPL-2.0-only
+  kernel/linker/                                         Apache-2.0 WITH LLVM-exception
+  everything else, including devices/, host/, tools/,
+  tests/, desktop/, docs/ and the Markdown files         MIT
+
+The repository does not contain the source code of Linux. The build
+downloads the commit specified in kernel/linux/commit from kernel.org and
+applies the patches in kernel/patches/linux. Linux is licensed under
+GPL-2.0-only.
+
+The file kernel/bekernel.wasm contains Linux, the emulator, and the initial
+file system from kernel/parts. The initial file system contains BusyBox
+(GPL-2.0, https://busybox.net). The file as a whole is distributed under
+version 2 of the GPL.
+
+Origin
+
+The kw layer of the initial file system and the build files in kernel/build
+are based on unkernel (https://github.com/pithings/unkernel), Copyright (c)
+2026 Pooya Parsa <pooya@pi0.io>. unkernel is licensed under
+GPL-2.0-or-later, and its SDK and page code is licensed under MIT.
+
+The WebAssembly architecture in the kernel patches (arch/wasm) is based on
+linux-wasm by Joel Severin (https://github.com/joelseverin/linux-wasm),
+which is licensed under GPL-2.0-only. The file
+kernel/build/fake-llvm/llvm-wrapper.py is derived from
+tools/fake-llvm/llvm-wrapper.py in linux-wasm.
+
+The patches in kernel/linker change wasm-ld, the WebAssembly linker of LLVM
+(Apache-2.0 WITH LLVM-exception, Copyright the LLVM Project contributors).
+
+The desktop image is based on an image published by unkernel. The file
+tools/xtask/src/desktop_pins.rs specifies its address and checksum. The
+build adds the Debian packages listed in desktop/guest/packages. The licence
+of each package is in /usr/share/doc/<package>/copyright in the image.
+
+The licence notice for the files from unkernel in the initial file system is
+kernel/initramfs/tree/kw/layer/usr/share/licenses/bekernel.

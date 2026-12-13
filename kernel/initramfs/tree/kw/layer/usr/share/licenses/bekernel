@@ -1,0 +1,36 @@
+This system contains the following files from the unkernel project
+(https://github.com/pithings/unkernel). Some of them are modified.
+
+/etc/chromium.d/kw-wayland
+/etc/profile.d/kw-gl.sh
+/etc/profile.d/kw-path.sh
+/etc/profile.d/kw-term.sh
+/etc/profile.d/kw-wayland.sh
+/usr/bin/kwbox
+/usr/lib/kw/data-stop
+/usr/lib/kw/net
+/usr/lib/kw/rc
+/usr/lib/kw/shim
+/usr/lib/kw/shrc
+/usr/lib/kw/shutdown
+/usr/lib/kw/udhcpc
+/usr/lib/kw/welcome
+/usr/local/bin/Xwayland
+/usr/sbin/kw-overlay
+/usr/share/licenses/bekernel
+/kw/lib/sysinit
+
+Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
+
+They are free software: you can redistribute them and/or modify them under
+the terms of the GNU General Public License as published by the Free
+Software Foundation, either version 2 of the License, or (at your option)
+any later version. They are distributed in the hope that they will be
+useful, but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General
+Public License for more details: https://www.gnu.org/licenses/gpl-2.0.html
+
+The source code of unkernel is available at
+https://github.com/pithings/unkernel. The source code of bekernel is in the
+repository from which this image was built. The file LICENSE in that
+repository specifies the licence of each part.

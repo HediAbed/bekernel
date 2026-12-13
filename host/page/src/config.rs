@@ -1,0 +1,21 @@
+use host_core::MIB;
+
+pub const KERNEL_PATH: &str = "host/bekernel.wasm";
+pub const LAYERS_LOCATION: &str = "/image/";
+pub const WISP_ROUTE: &str = "/wisp/";
+pub const LAYER_MANIFEST_FILE: &str = "layers.json";
+pub const DATA_DISK_NAME: &str = "bekernel";
+pub const DATA_DISK_VERSION: &str = "v3";
+pub const DATA_DISK_BYTES: u64 = 16 * 1024 * MIB;
+pub const DATA_DISK_LOCK: &str = "bekernel:data-disk";
+pub const MEMORY_MIB: u32 = 4096;
+pub const MEMORY_FALLBACK_MIB: [u32; 3] = [3072, 2048, 1536];
+pub const DPI: f64 = 96.0;
+pub const RESIZE_SETTLE_MS: f64 = 300.0;
+pub const RETRY_MS: f64 = 2.0;
+pub const PASTE_EVENT_WAIT_MS: f64 = 50.0;
+pub const CONSOLE_PARAMETER: &str = "console";
+pub const HIDDEN_POINTER_CLASS: &str = "pointer-hidden";
+pub const BROWSER_FULLSCREEN_KEY: &str = "F11";
+pub const PICTURE_SAMPLE_STRIDE: usize = 997;
+pub const RGBA_BYTES: usize = 4;

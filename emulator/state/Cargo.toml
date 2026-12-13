@@ -1,0 +1,19 @@
+[package]
+name = "kwemu-state"
+edition.workspace = true
+rust-version.workspace = true
+version.workspace = true
+license = "GPL-2.0-or-later"
+publish.workspace = true
+
+[lib]
+crate-type = ["rlib"]
+
+[features]
+specification = []
+
+[dev-dependencies]
+kwemu-state = { path = ".", features = ["specification"] }
+
+[lints]
+workspace = true

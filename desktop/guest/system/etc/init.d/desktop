@@ -1,0 +1,43 @@
+#!/bin/sh
+### BEGIN INIT INFO
+# Provides:          desktop
+# Required-Start:    $local_fs $remote_fs
+# Should-Start:      dbus
+# Required-Stop:     $local_fs $remote_fs
+# Should-Stop:       dbus
+# Default-Start:     2 3 4 5
+# Default-Stop:      0 1 6
+# Short-Description: Xfce desktop on the virtio-gpu display
+### END INIT INFO
+
+set -eu
+
+name=desktop
+daemon=/usr/local/libexec/desktop/start-session
+pidfile=/run/$name.pid
+stop_schedule=TERM/20/KILL/5
+udevd=/usr/lib/systemd/systemd-udevd
+udev_settle_timeout_s=30
+
+case "${1:-}" in
+start)
+	start-stop-daemon --start --quiet --oknodo --exec "$udevd" -- --daemon
+	udevadm trigger --action=add --subsystem-match=drm --subsystem-match=input --subsystem-match=sound
+	udevadm settle --timeout="$udev_settle_timeout_s" || echo "$name: udev did not settle in $udev_settle_timeout_s s, starting anyway" >&2
+	start-stop-daemon --start --quiet --oknodo --background --make-pidfile --pidfile "$pidfile" --startas "$daemon"
+	;;
+stop)
+	start-stop-daemon --stop --quiet --oknodo --retry "$stop_schedule" --remove-pidfile --pidfile "$pidfile"
+	;;
+restart|force-reload)
+	"$0" stop
+	"$0" start
+	;;
+status)
+	start-stop-daemon --status --pidfile "$pidfile"
+	;;
+*)
+	echo "usage: $0 {start|stop|restart|force-reload|status}" >&2
+	exit 3
+	;;
+esac

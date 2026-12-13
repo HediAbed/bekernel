@@ -1,0 +1,48 @@
+[package]
+name = "bekernel-vm-host"
+edition.workspace = true
+rust-version.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "vm_host"
+path = "src/lib.rs"
+
+[[bin]]
+name = "bekernel-vm"
+path = "src/main.rs"
+
+[dependencies]
+build-record.workspace = true
+clap.workspace = true
+device-block = { path = "../../devices/block" }
+egress-policy = { package = "bekernel-egress-policy", path = "../egress-policy" }
+device-kit.workspace = true
+host-core.workspace = true
+kernel-abi.workspace = true
+device-net-stack = { path = "../../devices/net-stack" }
+device-virtio = { path = "../../devices/virtio" }
+device-wasi = { path = "../../devices/wasi" }
+rustix = { workspace = true, features = ["fs", "rand"] }
+miniz_oxide.workspace = true
+sha2.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+wasmtime = { version = "=51.0.2", default-features = false, features = [
+    "async",
+    "cranelift",
+    "parallel-compilation",
+    "runtime",
+    "std",
+    "threads",
+] }
+
+[dev-dependencies]
+tempfile.workspace = true
+wat.workspace = true
+
+[lints]
+workspace = true

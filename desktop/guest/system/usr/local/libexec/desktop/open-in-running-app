@@ -1,0 +1,34 @@
+#!/bin/sh
+set -eu
+
+usage_exit=2
+min_args=3
+arguments_marker=--
+usage() {
+	echo "usage: $0 APP_ID COMMAND [ARGUMENT...] $arguments_marker [FILE_OR_URL...]" >&2
+	exit "$usage_exit"
+}
+
+[ "$#" -ge "$min_args" ] || usage
+app_id=$1
+shift
+command_length=0
+for argument in "$@"; do
+	[ "$argument" = "$arguments_marker" ] && break
+	command_length=$((command_length + 1))
+done
+[ "$command_length" -lt "$#" ] || usage
+targets=$(($# - command_length - 1))
+
+if [ "$targets" -eq 0 ] && wlrctl toplevel focus app_id:"$app_id" 2>/dev/null; then
+	exit 0
+fi
+
+index=0
+for argument in "$@"; do
+	shift
+	index=$((index + 1))
+	[ "$index" -eq "$((command_length + 1))" ] && continue
+	set -- "$@" "$argument"
+done
+exec "$@"

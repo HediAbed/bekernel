@@ -1,0 +1,34 @@
+[package]
+name = "kwemu-interp"
+edition.workspace = true
+rust-version.workspace = true
+version.workspace = true
+license = "GPL-2.0-or-later"
+publish.workspace = true
+
+[lib]
+crate-type = ["rlib"]
+
+[features]
+kernel = ["dep:kwemu-jit", "kwemu-jit/kernel"]
+multi-cpu = []
+testing = ["kwemu-mmu/testing", "kwemu-exec/testing"]
+invariants = ["kwemu-mmu/invariants"]
+
+[dependencies]
+kwemu-decode = { path = "../decode" }
+kwemu-exec = { path = "../exec" }
+kwemu-jit = { path = "../jit", optional = true }
+kwemu-mmu = { path = "../mmu" }
+kwemu-state = { path = "../state" }
+
+[dev-dependencies]
+kwemu-frozen = { path = "../frozen" }
+kwemu-interp = { path = ".", features = ["invariants"] }
+kwemu-decode = { path = "../decode" }
+kwemu-exec = { path = "../exec", features = ["testing"] }
+kwemu-mmu = { path = "../mmu", features = ["testing", "jit-counters"] }
+kwemu-state = { path = "../state" }
+
+[lints]
+workspace = true

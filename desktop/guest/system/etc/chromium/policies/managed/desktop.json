@@ -1,0 +1,11 @@
+{
+	"BrowserSignin": 0,
+	"SyncDisabled": true,
+	"ForceEphemeralProfiles": true,
+	"PasswordManagerEnabled": false,
+	"MetricsReportingEnabled": false,
+	"DefaultBrowserSettingEnabled": false,
+	"PromotionalTabsEnabled": false,
+	"PrivacySandboxPromptEnabled": false,
+	"BackgroundModeEnabled": false
+}

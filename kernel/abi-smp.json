@@ -1,0 +1,689 @@
+{
+  "imports": [
+    {
+      "module": "env",
+      "name": "memory",
+      "kind": "memory",
+      "minimum_pages": 197,
+      "maximum_pages": 65536,
+      "shared": true,
+      "memory64": false,
+      "page_size_log2": null
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_switch_to",
+      "kind": "function",
+      "params": [
+        "i64",
+        "i64",
+        "i32",
+        "i32"
+      ],
+      "results": [
+        "i64"
+      ]
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_cpu_start",
+      "kind": "function",
+      "params": [
+        "i32",
+        "i64"
+      ],
+      "results": [
+        "i32"
+      ]
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_snapshot_point",
+      "kind": "function",
+      "params": [
+        "i32",
+        "i64",
+        "i64",
+        "i64"
+      ],
+      "results": [
+        "i32"
+      ]
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "random_get",
+      "kind": "function",
+      "params": [
+        "i32",
+        "i32"
+      ],
+      "results": [
+        "i32"
+      ]
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_stack_drop",
+      "kind": "function",
+      "params": [
+        "i64"
+      ],
+      "results": []
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_dump_stacktrace",
+      "kind": "function",
+      "params": [
+        "i64",
+        "i64"
+      ],
+      "results": []
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_init_flag",
+      "kind": "function",
+      "params": [],
+      "results": [
+        "i64"
+      ]
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_cpu_count",
+      "kind": "function",
+      "params": [],
+      "results": [
+        "i32"
+      ]
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "clock_time_get",
+      "kind": "function",
+      "params": [
+        "i32",
+        "i64",
+        "i32"
+      ],
+      "results": [
+        "i32"
+      ]
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "proc_exit",
+      "kind": "function",
+      "params": [
+        "i32"
+      ],
+      "results": []
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_write",
+      "kind": "function",
+      "params": [
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "results": [
+        "i32"
+      ]
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_read",
+      "kind": "function",
+      "params": [
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "results": [
+        "i32"
+      ]
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "poll_oneoff",
+      "kind": "function",
+      "params": [
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "results": [
+        "i32"
+      ]
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "sched_yield",
+      "kind": "function",
+      "params": [],
+      "results": [
+        "i32"
+      ]
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "args_sizes_get",
+      "kind": "function",
+      "params": [
+        "i32",
+        "i32"
+      ],
+      "results": [
+        "i32"
+      ]
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "args_get",
+      "kind": "function",
+      "params": [
+        "i32",
+        "i32"
+      ],
+      "results": [
+        "i32"
+      ]
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_prestat_get",
+      "kind": "function",
+      "params": [
+        "i32",
+        "i32"
+      ],
+      "results": [
+        "i32"
+      ]
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "path_open",
+      "kind": "function",
+      "params": [
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i64",
+        "i64",
+        "i32",
+        "i32"
+      ],
+      "results": [
+        "i32"
+      ]
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_close",
+      "kind": "function",
+      "params": [
+        "i32"
+      ],
+      "results": [
+        "i32"
+      ]
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_filestat_get",
+      "kind": "function",
+      "params": [
+        "i32",
+        "i32"
+      ],
+      "results": [
+        "i32"
+      ]
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_driver_virtio_init",
+      "kind": "function",
+      "params": [
+        "i32"
+      ],
+      "results": [
+        "i32"
+      ]
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_driver_virtio_features",
+      "kind": "function",
+      "params": [
+        "i32"
+      ],
+      "results": [
+        "i64"
+      ]
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_driver_virtio_set_features",
+      "kind": "function",
+      "params": [
+        "i32",
+        "i64"
+      ],
+      "results": [
+        "i32"
+      ]
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_driver_virtio_config",
+      "kind": "function",
+      "params": [
+        "i32",
+        "i32",
+        "i64",
+        "i32",
+        "i32"
+      ],
+      "results": []
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_driver_virtio_status",
+      "kind": "function",
+      "params": [
+        "i32",
+        "i32"
+      ],
+      "results": []
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_driver_virtio_queue_max",
+      "kind": "function",
+      "params": [
+        "i32",
+        "i32"
+      ],
+      "results": [
+        "i32"
+      ]
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_driver_virtio_queue_set",
+      "kind": "function",
+      "params": [
+        "i32",
+        "i32",
+        "i32",
+        "i64",
+        "i64",
+        "i64"
+      ],
+      "results": [
+        "i32"
+      ]
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_driver_virtio_notify",
+      "kind": "function",
+      "params": [
+        "i32",
+        "i32"
+      ],
+      "results": []
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_driver_virtio_interrupt",
+      "kind": "function",
+      "params": [
+        "i32"
+      ],
+      "results": [
+        "i32"
+      ]
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_driver_console_size",
+      "kind": "function",
+      "params": [],
+      "results": [
+        "i32"
+      ]
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_driver_block_info",
+      "kind": "function",
+      "params": [
+        "i32",
+        "i64"
+      ],
+      "results": [
+        "i32"
+      ]
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_driver_block_reap",
+      "kind": "function",
+      "params": [],
+      "results": [
+        "i64"
+      ]
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_driver_block_submit",
+      "kind": "function",
+      "params": [
+        "i64"
+      ],
+      "results": [
+        "i32"
+      ]
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_driver_net_init",
+      "kind": "function",
+      "params": [
+        "i64"
+      ],
+      "results": [
+        "i64"
+      ]
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_driver_net_rx_len",
+      "kind": "function",
+      "params": [],
+      "results": [
+        "i64"
+      ]
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_driver_net_recv",
+      "kind": "function",
+      "params": [
+        "i64",
+        "i64"
+      ],
+      "results": [
+        "i64"
+      ]
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_driver_net_send",
+      "kind": "function",
+      "params": [
+        "i64",
+        "i64"
+      ],
+      "results": [
+        "i64"
+      ]
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_driver_input_init",
+      "kind": "function",
+      "params": [],
+      "results": [
+        "i64"
+      ]
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_driver_input_read",
+      "kind": "function",
+      "params": [
+        "i64",
+        "i64"
+      ],
+      "results": [
+        "i64"
+      ]
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_driver_input_state",
+      "kind": "function",
+      "params": [
+        "i32"
+      ],
+      "results": []
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_driver_sound_init",
+      "kind": "function",
+      "params": [],
+      "results": [
+        "i64"
+      ]
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_driver_sound_event",
+      "kind": "function",
+      "params": [
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "results": []
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_driver_sound_write",
+      "kind": "function",
+      "params": [
+        "i64",
+        "i64"
+      ],
+      "results": [
+        "i64"
+      ]
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_driver_vsock_init",
+      "kind": "function",
+      "params": [
+        "i32",
+        "i32"
+      ],
+      "results": [
+        "i32"
+      ]
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_driver_vsock_send",
+      "kind": "function",
+      "params": [
+        "i64",
+        "i64",
+        "i32"
+      ],
+      "results": [
+        "i32"
+      ]
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_driver_vsock_rx_len",
+      "kind": "function",
+      "params": [],
+      "results": [
+        "i32"
+      ]
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_driver_vsock_recv",
+      "kind": "function",
+      "params": [
+        "i64",
+        "i32"
+      ],
+      "results": [
+        "i32"
+      ]
+    },
+    {
+      "module": "bekernel",
+      "name": "wasm_driver_vsock_keep",
+      "kind": "function",
+      "params": [
+        "i32",
+        "i32"
+      ],
+      "results": [
+        "i32"
+      ]
+    },
+    {
+      "module": "bekernel",
+      "name": "kw_host_jit_free",
+      "kind": "function",
+      "params": [
+        "i32"
+      ],
+      "results": []
+    },
+    {
+      "module": "bekernel",
+      "name": "kw_host_jit_caps",
+      "kind": "function",
+      "params": [],
+      "results": [
+        "i32"
+      ]
+    },
+    {
+      "module": "bekernel",
+      "name": "kw_host_jit_compile",
+      "kind": "function",
+      "params": [
+        "i64",
+        "i64",
+        "i32",
+        "i32"
+      ],
+      "results": [
+        "i32"
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "name": "__indirect_function_table",
+      "kind": "table",
+      "element": "funcref",
+      "minimum": 7825,
+      "maximum": 7825,
+      "table64": false,
+      "shared": false
+    },
+    {
+      "name": "linux_banner",
+      "kind": "global",
+      "value": "i64",
+      "mutable": false,
+      "shared": false
+    },
+    {
+      "name": "kw_resume",
+      "kind": "function",
+      "params": [],
+      "results": []
+    },
+    {
+      "name": "wasm_host_irqs",
+      "kind": "global",
+      "value": "i64",
+      "mutable": false,
+      "shared": false
+    },
+    {
+      "name": "kw_secondary_entry",
+      "kind": "function",
+      "params": [
+        "i64"
+      ],
+      "results": []
+    },
+    {
+      "name": "kw_secondary_resume",
+      "kind": "function",
+      "params": [
+        "i64"
+      ],
+      "results": []
+    },
+    {
+      "name": "ret_from_fork",
+      "kind": "function",
+      "params": [
+        "i64",
+        "i64"
+      ],
+      "results": []
+    },
+    {
+      "name": "_start",
+      "kind": "function",
+      "params": [],
+      "results": []
+    },
+    {
+      "name": "kw_prof",
+      "kind": "global",
+      "value": "i64",
+      "mutable": false,
+      "shared": false
+    },
+    {
+      "name": "_end",
+      "kind": "global",
+      "value": "i64",
+      "mutable": false,
+      "shared": false
+    },
+    {
+      "name": "kw_abi_version",
+      "kind": "function",
+      "params": [],
+      "results": [
+        "i32"
+      ]
+    },
+    {
+      "name": "__wasm_init_memory_flag",
+      "kind": "global",
+      "value": "i64",
+      "mutable": false,
+      "shared": false
+    }
+  ]
+}

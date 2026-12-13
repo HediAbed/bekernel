@@ -1,0 +1,22 @@
+[package]
+name = "kwemu-decode"
+edition.workspace = true
+rust-version.workspace = true
+version.workspace = true
+license = "GPL-2.0-or-later"
+publish.workspace = true
+
+[lib]
+crate-type = ["rlib"]
+
+[features]
+panic-trap = []
+
+[dependencies]
+kwemu-state = { path = "../state" }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+kwemu-frozen = { path = "../frozen" }

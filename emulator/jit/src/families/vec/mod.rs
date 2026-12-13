@@ -1,0 +1,28 @@
+mod aes;
+mod arith;
+mod clmul;
+mod common;
+mod crypto;
+pub mod decode;
+mod emit;
+mod emit_util;
+mod fp_emit;
+pub mod kind;
+mod long;
+mod mem_emit;
+mod memory;
+mod misc;
+mod movement;
+pub mod opcode;
+mod perm;
+pub mod select;
+mod sha;
+mod shift;
+mod shlreg;
+mod three_same;
+pub mod usage;
+
+pub use aes::{Ext, NO_PEND, begin_member, consumes, flush, sync};
+pub use decode::decode;
+pub use emit::emit;
+pub use usage::{enabled, usage};

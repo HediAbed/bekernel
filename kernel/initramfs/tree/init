@@ -1,0 +1,228 @@
+#!/bin/busybox sh
+export PATH=/bin
+umask 022
+msg=/run/kw-overlay.msg
+mount -t devtmpfs devtmpfs /dev
+mount -t proc -o nosuid,nodev,noexec proc /proc
+mount -t sysfs -o nosuid,nodev,noexec sysfs /sys
+mount -t tmpfs -o nosuid,nodev,mode=755 tmpfs /run
+
+say() { echo "$*" >> $msg; }
+now() { date +%Y%m%d-%H%M%S; }
+syncdata() { sync -f "$st" 2>/dev/null || sync; }
+name= st= why= ut= data= upper= work= lowers= layer_lines= layer_words=
+
+state() {
+	printf '%s\n' "name=$name" "layers=$layer_words" "lowerdir=$lowers" "upper=$ut" "why=$why" "state=$st" > /run/kw-base
+}
+
+base_shell() {
+	mountpoint -q /mnt && umount /mnt
+	mountpoint -q /kw/tmp && umount /kw/tmp
+	ut=none why=$1
+	state
+	ln -s / /run/kw-lower
+	exec /bin/busybox init
+}
+
+mode=
+for a in $(cat /proc/cmdline); do
+	case $a in kw.root=*) mode=${a#kw.root=} ;; esac
+done
+case $mode in
+'' | initramfs | base) ;;
+*) say "kw-overlay: ignoring kw.root=$mode (known: initramfs, base)"; mode= ;;
+esac
+
+label_at() { dd if="$1" bs=8 skip="$2" count=2 2>/dev/null | tr -d '\0'; }
+
+data_disk() {
+	local b
+	for b in /sys/class/block/wd*; do
+		[ -e "$b" ] || continue
+		found=/dev/${b##*/}
+		[ "$(label_at "$found" 143)" = kwdata ] && return 0
+	done
+	return 1
+}
+
+layer_id() { dd if="$1" bs=16 skip=67 count=1 2>/dev/null | od -An -tx1 | tr -d ' \n'; }
+
+layer_name() {
+	local fallback=$2
+	set -- "$1"/usr/lib/kw-layers/*
+	[ -e "$1" ] && echo "${1##*/}" || echo "$fallback"
+}
+
+add_layer() {
+	local at=/kw/layers/$1 lname
+	mkdir -p "$at"
+	mount -t erofs -o ro "$2" "$at" 2>/dev/null || return 1
+	lname=$(layer_name "$at" "layer$1")
+	lowers=$at${lowers:+:$lowers}
+	layer_words="$lname:$(layer_id "$2")${layer_words:+ $layer_words}"
+	layer_lines="$lname $(layer_id "$2")${layer_lines:+
+$layer_lines}"
+}
+
+mount_layers() {
+	local b dev count=0
+	for b in /sys/class/block/wd*; do
+		[ -e "$b" ] || continue
+		dev=/dev/${b##*/}
+		[ "$(label_at "$dev" 136)" = kwroot ] || continue
+		add_layer "$count" "$dev" || { say "kw-overlay: the layer $dev (LABEL=kwroot) does not mount as erofs"; return 1; }
+		count=$((count + 1))
+	done
+	[ "$count" -gt 0 ]
+}
+
+distro_name() {
+	local dir
+	for dir in $(echo "$lowers" | tr : ' '); do
+		[ -e "$dir/usr/lib/kw-distro" ] || continue
+		IFS= read -r name 2>/dev/null < "$dir/usr/lib/kw-distro"
+		return
+	done
+}
+
+if data_disk; then
+	d=$found
+	o=noatime,commit=1
+	[ "$(cat /sys/class/block/${d#/dev/}/queue/discard_max_bytes 2>/dev/null)" -gt 0 ] 2>/dev/null && o=$o,discard
+	if mount -t ext4 -o $o "$d" /data; then
+		data=1
+		[ "$(stat -c %u:%g /data)" = 0:0 ] || chown 0:0 /data
+		g=$(/usr/bin/kwbox growfs "$d" /data 2>&1)
+		[ -z "$g" ] || say "kw-data: $g"
+		sysctl -q -w vm.dirty_expire_centisecs=100 vm.dirty_writeback_centisecs=100
+	else
+		say "kw-data: cannot mount $d (LABEL=kwdata) on /data"
+	fi
+fi
+
+[ "$mode" = base ] && base_shell "kw.root=base on the kernel command line"
+mount_layers || base_shell "no usable distro layers (disks labelled kwroot, in device order, as erofs)"
+distro_name
+case $name in
+'' | *[!a-z0-9]*)
+	say "kw-overlay: the layers have no valid /usr/lib/kw-distro ('$name'), so the changes cannot be kept"
+	name= ;;
+esac
+
+safe() {
+	say "kw-overlay: SAFE MODE: $1"
+	say "  This boot runs the plain $name layers (changes stay in memory). Your"
+	say "  changes to the root are kept, unmounted, in $st/upper; nothing was deleted."
+	say "  Fix them there and reboot: each boot checks again."
+	say "  kw-overlay status    what happened"
+	say "  kw-overlay discard   set them aside and start over from the layers"
+	why="safe mode: $1" upper=
+}
+
+layer_changes() {
+	case $1 in
+	*' '*) ;;
+	*) echo "the single image $1 became layers"; return ;;
+	esac
+	printf '%s\n' "$1" > /run/kw-was
+	printf '%s\n' "$2" > /run/kw-now
+	awk -v shown=12 '
+		NR == FNR { was[$1] = $2; next }
+		!($1 in was) { print $1 ": added"; next }
+		was[$1] != $2 { print $1 ": " substr(was[$1], 1, shown) " -> " substr($2, 1, shown) }
+		{ delete was[$1] }
+		END { for (layer in was) print layer ": removed" }
+	' /run/kw-was /run/kw-now | tr '\n' ',' | sed 's/,$//; s/,/, /g'
+	rm -f /run/kw-was /run/kw-now
+}
+
+data_upper() {
+	mkdir -p "$st" || { why="cannot create $st"; return; }
+	if [ -e "$st/discard" ]; then
+		old=$st/discarded-$(now) i=1
+		while [ -e "$old" ]; do i=$((i + 1)) old=$st/discarded-$(now)-$i; done
+		mkdir -p "$old"
+		mv "$st/upper" "$st/lower" "$old/" 2>/dev/null
+		rm -rf "$st/work" "$st/discard"
+		say "kw-overlay: starting over from the layers; the previous changes are in $old"
+	fi
+	mkdir -p "$st/upper" "$st/work"
+	was=$(cat "$st/lower" 2>/dev/null)
+	if [ "$was" != "$layer_lines" ]; then
+		if [ -n "$was" ]; then
+			changes=$(layer_changes "$was" "$layer_lines")
+			echo "$name layers updated: $changes" >> /run/kw-overlay.note
+			echo "$(date -Iseconds) layers changed: $changes" >> "$st/history"
+		fi
+		echo "$layer_lines" > "$st/lower"
+		syncdata
+	fi
+	upper=$st/upper work=$st/work
+}
+
+root() {
+	mount -t overlay overlay -o "lowerdir=/kw/layer:$lowers,upperdir=$1,workdir=$2,redirect_dir=off,index=off,xino=off,metacopy=off" /mnt
+}
+check() {
+	bad=
+	if chroot /mnt /bin/sh -c '[ -x /usr/local/sbin/kw-init ] || [ -x /sbin/init ]' 2>/dev/null; then
+		grep -qs '^[^#]*/usr/bin/kwtty' /mnt/usr/local/sbin/kw-init /mnt/etc/inittab || return 0
+		bad="its init runs /usr/bin/kwtty, from before kwbox (now /usr/bin/kwbox tty)"
+		return 1
+	fi
+	if chroot /mnt /bin/sh -c : 2>/dev/null; then
+		bad="/sbin/init is missing or not executable"
+	elif [ -e /mnt/bin/sh ] || [ -L /mnt/bin/sh ]; then
+		bad="/bin/sh does not run"
+	else
+		bad="/bin/sh is missing"
+	fi
+	return 1
+}
+
+if [ -z "$data" ]; then
+	why="no data disk"
+elif [ -z "$name" ]; then
+	why="the layers name no distro"
+elif [ "$mode" = initramfs ]; then
+	st=/data/distros/$name why="kw.root=initramfs"
+	say "kw-overlay: kw.root=initramfs: the plain layers this time; your root changes stay in $st/upper, unmounted"
+else
+	st=/data/distros/$name
+	data_upper
+fi
+if [ -n "$upper" ]; then
+	if ! root "$upper" "$work"; then
+		safe "the overlay could not be mounted (see dmesg)"
+	elif ! check; then
+		umount /mnt
+		safe "$bad with your changes (a broken shell, C library or init?)"
+	else
+		ut=data
+	fi
+fi
+if [ -z "$ut" ]; then
+	ut=tmpfs
+	mount -t tmpfs -o mode=755 tmpfs /kw/tmp && mkdir /kw/tmp/upper /kw/tmp/work &&
+		root /kw/tmp/upper /kw/tmp/work || base_shell "the overlay of the $name layers could not be mounted (see dmesg)"
+	check || base_shell "the $name layers cannot boot: $bad"
+fi
+state
+
+mount -o remount,ro / || say "kw-overlay: cannot make the base root read-only"
+for m in dev proc sys run; do mount --move /$m /mnt/$m; done
+[ -z "$data" ] || mount --move /data /mnt/data
+mount -t tmpfs -o mode=1777,nosuid,nodev tmpfs /mnt/tmp
+mkdir -p /mnt/run/kw-lower
+if ! cd /mnt || ! pivot_root . run/kw-lower; then
+	cd /
+	for m in dev proc sys run; do mount --move /mnt/$m /$m; done
+	[ -z "$data" ] || mount --move /mnt/data /data
+	umount /mnt/tmp
+	mount -o remount,rw /
+	base_shell "pivot_root into the overlay failed"
+fi
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+[ ! -x /usr/local/sbin/kw-init ] || exec /usr/local/sbin/kw-init
+exec /sbin/init

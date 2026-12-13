@@ -1,0 +1,106 @@
+[kernel]
+build_id = "33f2197e7fa3"
+sha256 = "939de1c72d42dd1df81f4ca14e6cbb52c62cd83e1cd79b11a16fbc6a2509b6ed"
+smp_sha256 = "ec410eb25dafb4e614c3174a85457f1e75b8824e5bac50cff4ed85fc8166e932"
+emulator_sources_sha256 = "bb494fbd6f62b44f255bbba9eb604dd5525c66c5638d5e412f4cdfd397721a36"
+
+[kernel.sources]
+"kernel/build/Dockerfile" = "4868697f369c131a4683165555db25a44878ac0297eba298e8c07b06132a9501"
+"kernel/build/build.sh" = "7e6dfcb10f15030577bf87aea406aafd410a984140c929ae9b7853e7bfd0a7ff"
+"kernel/build/fake-llvm/clang" = "8bb87eec5a8a72cdbd8e6434afb068dcd703c1a9ba5a5801f457c6dbf18557cf"
+"kernel/build/fake-llvm/ld.lld" = "8bb87eec5a8a72cdbd8e6434afb068dcd703c1a9ba5a5801f457c6dbf18557cf"
+"kernel/build/fake-llvm/llvm-ar" = "8bb87eec5a8a72cdbd8e6434afb068dcd703c1a9ba5a5801f457c6dbf18557cf"
+"kernel/build/fake-llvm/llvm-nm" = "8bb87eec5a8a72cdbd8e6434afb068dcd703c1a9ba5a5801f457c6dbf18557cf"
+"kernel/build/fake-llvm/llvm-objcopy" = "8bb87eec5a8a72cdbd8e6434afb068dcd703c1a9ba5a5801f457c6dbf18557cf"
+"kernel/build/fake-llvm/llvm-objdump" = "8bb87eec5a8a72cdbd8e6434afb068dcd703c1a9ba5a5801f457c6dbf18557cf"
+"kernel/build/fake-llvm/llvm-ranlib" = "8bb87eec5a8a72cdbd8e6434afb068dcd703c1a9ba5a5801f457c6dbf18557cf"
+"kernel/build/fake-llvm/llvm-readelf" = "8bb87eec5a8a72cdbd8e6434afb068dcd703c1a9ba5a5801f457c6dbf18557cf"
+"kernel/build/fake-llvm/llvm-strip" = "8bb87eec5a8a72cdbd8e6434afb068dcd703c1a9ba5a5801f457c6dbf18557cf"
+"kernel/build/fake-llvm/llvm-wrapper.py" = "8bb87eec5a8a72cdbd8e6434afb068dcd703c1a9ba5a5801f457c6dbf18557cf"
+"kernel/build/libs.sh" = "c573110d103babecfaa26f2201add52220afbc08c5c8ccf32f6c680373ed8cf5"
+"kernel/build/linux-tree.sh" = "5f76da8ce524a3cd7a09b1a0e4af375f774f99184566653e3d24f387efdf407e"
+"kernel/build/linux.sh" = "9bb8d35edec9d70a4438dc7f64697aa854ad7ce31720b128c8764c7d50f3f110"
+"kernel/build/toolchain.sh" = "bc249e3a8810b803736cca723e9c48eeb7885b6360ca2a65d9c5fdc6f2336cf8"
+"kernel/linker/0001-wasm-ld-GNU-ld-style-linker-scripts-weak-prototype-m.patch" = "d9dee5efc3186f72a303660776300fa363bf1ff353fa591676162c0323626521"
+"kernel/linker/0002-wasm-ld-default-to-no-stack-first-with-a-linker-scri.patch" = "f98ee04e44c39d362e099160db242d03dea812aa7891e9ab1bbe13f991d2fd99"
+"kernel/linker/0003-wasm-ld-number-linker-script-data-segments-for-non-s.patch" = "182fa4b2e3d77dd091798bfaf132d58742c032ded383d019cc192e1b2be2de59"
+"kernel/linux/commit" = "ed4b6d1e12ac75756373280ebbb4057d676799f17f4e7d9d5aa30cf901782d05"
+"kernel/linux/repository" = "8231e0889387506d4ce07e38eb049e9865789f3ffa49ea39bbb6f44b8998f141"
+"kernel/linux/version" = "465562ecb6486c35cabec2650778fa60c1407fe6f81a900941c0587ff273ae36"
+"kernel/parts/datadisk.kwsparse.gz" = "aea8c5183ac59fc583930cb776ba9beb180d9ba04a78e44b1bd83e4603c4f1e3"
+"kernel/parts/initramfs.cpio" = "952b8a64d2113a695f905b2eb27630dfad120277ac6bee3d87c6c0674769ae2d"
+"kernel/patches/linux/0001-kernel-Allow-arch-specific-panic-handling.patch" = "80a5a16effa5df6a9a9a3039ec93663b3c487029865813905c8a88640e6d990c"
+"kernel/patches/linux/0002-NOMERGE-kbuild-Provide-Wasm-support-in-mk_elfconfig.patch" = "825c29c3a6e7dc71195f35769ecc47f1719ee514540beebbc4bd9c428b9a2f7e"
+"kernel/patches/linux/0003-wasm-allow-building-with-stock-LLVM-no-WasmAsmParser.patch" = "cc0f05bdb60e0381c306a69d0a8cf2ae30747647eb97abac6955202c353f807a"
+"kernel/patches/linux/0004-mm-add-VMALLOC_FLAT-a-vmalloc-that-returns-direct-ma.patch" = "bcc4e7b178bddabafc269aa39167d47dbba3932d3071ae739b7c190812065323"
+"kernel/patches/linux/0005-mm-allow-percpu-km-on-SMP-with-a-flat-vmalloc.patch" = "ddd17a57c7fa5bf6c6c701a760f967d0e975a533797ba80a54acda68a670f2d8"
+"kernel/patches/linux/0006-mm-skip-folio_ref_add-of-zero-when-mapping-an-order-.patch" = "6b4aa8524f2f830f2cd5881b1bfe62a0a3aee60057799aae3182fd5af796114b"
+"kernel/patches/linux/0007-mm-add-drop_caches-for-callers-in-the-kernel.patch" = "11d149426073e31682727b569e292e614d163ae7df4aa65ee9dbbc28c0f5aef9"
+"kernel/patches/linux/0008-9p-add-metatimeout-a-time-limit-for-cached-dentries-.patch" = "af6e17fcccd824c82872133386b6d43c8f8f35dc23fa889d60f4441e85ee6d42"
+"kernel/patches/linux/0009-kthread-add-park-points-for-architectures-that-canno.patch" = "ddc914ab6095890cf45361ef976acdf389a36bbc99bce2fdc58e718d36043cbc"
+"kernel/patches/linux/0010-random-let-arch-wasm-reseed-when-it-resumes-a-snapsh.patch" = "e7a02fcf34db8dc3a3433a65484bf8cc0792c4e4ed19380fdcad6a9254ed6cf5"
+"kernel/patches/linux/0011-sched-let-an-arch-hold-tasks-on-their-CPU-except-whe.patch" = "f07d3f865c2d0326cf6f0e7448565e71a7afca0b9ed2e2411ae731b18108b8fd"
+"kernel/patches/linux/0012-kthread-workqueue-restart-points-for-ARCH_TASKS_STAY.patch" = "1c098b9cb00284720bf37438fb003e9149f2127e3118238ee0380817b6ded46e"
+"kernel/patches/linux/0013-smp-let-an-arch-wait-for-a-csd-and-wake-its-waiter.patch" = "0b9be02b8c4b292d3b3d94aa93a9ec5592f5ddd87983425f8854e9d8a1f5f11c"
+"kernel/patches/linux/0014-sched-let-an-arch-poll-its-pending-interrupts-in-con.patch" = "abedcffe1a4ae5e744e0ca74ca7b50da97e354016572fc4212b62b087a6a71b9"
+"kernel/patches/linux/0015-net-let-NET_DEVMEM-be-turned-off.patch" = "831809fedbb330e314b6397466dc31fbd62554b4b64408f7a9803edf68891afd"
+"kernel/patches/linux/0016-drm-bridge-let-DRM_PANEL_BRIDGE-be-turned-off.patch" = "86141f25262f54e723e518c202020a5d29d9e678264cd8387c893ee357677431"
+"kernel/patches/linux/0017-drm-let-a-kernel-leave-out-I2C-DRM_DDC.patch" = "7961a0c00a756077d767724d841f470cc79a8cb4d4ac131b4184e3188b7f598d"
+"kernel/patches/linux/0018-drm-let-a-kernel-leave-out-the-HDMI-infoframe-librar.patch" = "1c7fc905b3f8cc38706bb505ef11f963fe6d8b03e34549c66f553d7f2fdd92a7"
+"kernel/patches/linux/0019-drm-virtio-Recalculate-ignore_damage_clips-on-every-.patch" = "3d2f28dff04519b6883e40b2c6932f8e217199a056380ac6f6a10825f948442c"
+"kernel/patches/linux/0020-drm-virtio-preserve-damage-clips-for-rendered-resour.patch" = "a1b8362d0ade49cf0450c46b4652af10500a0daf7e5327e3d113ab84471d5b68"
+"kernel/patches/linux/0021-drm-virtio-wait-up-to-30-s-for-a-capset-and-killably.patch" = "ae9618a2a5ca1470c3a9a6df5e66b9e3397ebf3596d8e7e9614c1a670ccc3251"
+"kernel/patches/linux/0022-wasm-add-the-Wasm-WebAssembly-architecture.patch" = "fe9b6cc242afb4bbeee2d2d4467c3eeaa7f6afc6dd888976ca7d7f193a21f945"
+"kernel/patches/linux/0023-wasm-kwblk-host-backed-block-devices.patch" = "a0460b3323096424aea6158c025cbc491c61d299d963ef232040573f638c0abf"
+"kernel/patches/linux/0024-wasm-kwnet-an-Ethernet-device-backed-by-the-JavaScri.patch" = "e482f6c7b033b07dd251142f313d2a9b05efb82ed5930c16c7c713db807e117d"
+"kernel/patches/linux/0025-wasm-kwinput-a-keyboard-a-mouse-and-a-tablet-fed-by-.patch" = "b37b72ca8125adbc72ebabbc2e23e7baedca32e4ddaa506a2a60765b89524936"
+"kernel/patches/linux/0026-tty-sysrq-observe-keyboards-passively-on-wasm-instea.patch" = "a3e220281a2028f164b0146683fbfed2b8866a64b178fd50b5f5c773bcf74900"
+"kernel/patches/linux/0027-wasm-kwvsock-an-AF_VSOCK-transport-to-the-JavaScript.patch" = "7ad61aacaf2ef9ab1c6c898e08f449fb5f1743a0f4fc39bbdb88e9d87a76a93b"
+"kernel/patches/linux/0028-wasm-kwvirtio-a-virtio-transport-to-the-JavaScript-h.patch" = "c14425c612bb0522b95cc8ea82dad99f023fd76dd5b59f7ecc595c1bee069047"
+"kernel/patches/linux/0029-wasm-add-kw_defconfig.patch" = "e6a3f3046675ae51fc6ac1dc82006c7b95f54244817ebf6f13cabf2b25ba4117"
+"kernel/patches/linux/0030-wasm-remove-unused-interrupt-lines.patch" = "2e811261998520675a040271a5b014462cf9f1ce1e1685b536115517e4d5c8ae"
+"kernel/patches/linux/0031-hvc-make-the-number-of-console-devices-configurable.patch" = "18dffc94a2f8fe92f27cbad96570ebc762e8cc02042d66bd31e3ef2eb8b33362"
+"kernel/patches/linux/0032-wasm-add-the-model-name-to-proc-cpuinfo.patch" = "3bd2b343e6d92cccc045f87585de4ba621f9c4c2da346746dd993f477f1ae7ba"
+"kernel/patches/linux/0033-bpf-add-BPF_CGDEV_ONLY-a-bpf-2-for-cgroup-device-fil.patch" = "eed5f04b710b32688a9b30ffaa4d55052b25d3b9f21f78f4979ef00e03fbce24"
+"kernel/patches/linux/0034-netfilter-conntrack-let-the-default-hash-size-be-con.patch" = "98f8ee43dbd7d96e192b837a49399025d5179ba2d7755b78d67ce5473919f2ce"
+"kernel/patches/linux/0035-net-dummy-let-the-number-of-default-devices-be-confi.patch" = "36ffab125defe430ef9a77fe0c4548b384070f8a01dde04b2de7b12cdb72a4d4"
+"kernel/patches/linux/0036-fuse-limit-readdir-replies-to-one-page-with-flat-vma.patch" = "4b5f323e72d827d664ad9d2ae3eeddbebad2a5be0c2863bade462850a58e7a63"
+"kernel/patches/linux/0037-cgroup-cpuset-give-a-fork-child-its-parent-s-affinit.patch" = "a52f3b349e3bc8ffc83b26bf6a9a5e2f0b342746468c49cb8743cd711dbbc115"
+"kernel/patches/linux/0038-wasm-kwsnd-ALSA-playback-with-the-JavaScript-host.patch" = "5f757dfdbaab83df73c32849eca80360ee6996443a6b312e2eaa2d96248c308c"
+"kernel/patches/linux/0039-wasm-enable-the-container-options-in-the-single-CPU-.patch" = "12cf4dac720d5437ee541839388949217af59ae536f3acac10ef723b9595be3c"
+
+[[image.layers]]
+name = "base"
+id = "debian-13.7-d52108f96c62d403"
+size = 77791232
+sha256 = "3287d779063081d036e1e616ef0b41c601736ad46ad778ad048644a26eaa7450"
+
+[[image.layers]]
+name = "desktop"
+id = "desktop-817dcb5d98a52081"
+size = 257413120
+sha256 = "f1d3fec91bcc5f16e02f780efa3745c2249f7daa4c10df892a8db6b8a2b032e1"
+
+[[image.layers]]
+name = "chromium"
+id = "chromium-a20add3314afafba"
+size = 179560448
+sha256 = "5bc83d0073ea590b918bb11170784800f09b48f1bf1d1c02171c3f567a2e7053"
+
+[[image.layers]]
+name = "vscodium"
+id = "vscodium-41b038c091890773"
+size = 218898432
+sha256 = "ead4042e9705339ef0937af05c9a43824c4a62e70bd13d5c03ff9d70900d983d"
+
+[[image.layers]]
+name = "ours"
+id = "ours-db98ce64d1f0937b"
+size = 106496
+sha256 = "4e1d399183ee6b8a3647badacb633be42a4a3b3bfa20c33ff40ac23fdcf22431"
+
+[[image.layers]]
+name = "warm-up"
+id = "warm-up-74afee713d36e9eb"
+size = 5492736
+sha256 = "c49577896289f00d8c730382ae581e71cb41836706bec52cba4dfeb574eeded8"

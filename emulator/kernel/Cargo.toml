@@ -1,0 +1,32 @@
+[package]
+name = "kwemu-kernel"
+edition.workspace = true
+rust-version.workspace = true
+version.workspace = true
+license = "GPL-2.0-or-later"
+publish.workspace = true
+
+[lib]
+crate-type = ["rlib"]
+
+[features]
+multi-cpu = ["kwemu-interp/multi-cpu", "kwemu-jit/multi-cpu"]
+jit-counters = ["kwemu-mmu/jit-counters"]
+
+[dependencies]
+kwemu-exec = { path = "../exec" }
+kwemu-interp = { path = "../interp" }
+kwemu-jit = { path = "../jit" }
+kwemu-mmu = { path = "../mmu" }
+kwemu-state = { path = "../state" }
+
+[target.'cfg(target_arch = "wasm64")'.dependencies]
+kwemu-decode = { path = "../decode", features = ["panic-trap"] }
+kwemu-interp = { path = "../interp", features = ["kernel"] }
+kwemu-jit = { path = "../jit", features = ["kernel"] }
+
+[dev-dependencies]
+kwemu-mmu = { path = "../mmu", features = ["testing", "jit-counters"] }
+
+[lints]
+workspace = true

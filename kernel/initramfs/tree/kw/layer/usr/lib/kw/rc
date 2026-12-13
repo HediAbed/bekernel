@@ -1,0 +1,27 @@
+#!/run/kw-lower/bin/busybox sh
+PATH=/run/kw-lower/bin
+m() { mountpoint -q "$2" || mount -t "$1" ${3:+-o "$3"} "$1" "$2"; }
+m cgroup2 /sys/fs/cgroup nosuid,nodev,noexec
+mkdir -p /dev/pts /dev/shm
+m devpts /dev/pts gid=5,mode=620,ptmxmode=666
+m tmpfs /dev/shm nosuid,nodev,mode=1777
+[ -e /dev/fd ] || ln -s /proc/self/fd /dev/fd
+for f in 0:stdin 1:stdout 2:stderr; do [ -e /dev/${f#*:} ] || ln -s /proc/self/fd/${f%:*} /dev/${f#*:}; done
+mkdir -p -m 1777 /run/lock
+h=
+IFS= read -r h 2>/dev/null < /etc/hostname
+case $h in '' | localhost | localhost.*) h=bekernel ;; esac
+hostname "$h"
+echo '0 2147483647' > /proc/sys/net/ipv4/ping_group_range
+dev() {
+	g=$1 m=$2
+	shift 2
+	for f; do [ -e "$f" ] && chgrp "$g" "$f" 2>/dev/null && chmod "$m" "$f"; done
+}
+dev video 660 /dev/dri/card* /dev/udmabuf
+dev input 660 /dev/input/event* /dev/input/mice /dev/input/mouse* /dev/input/js*
+for f in /dev/fuse /dev/dri/renderD*; do [ -e "$f" ] && chmod 666 "$f"; done
+[ -x /usr/bin/kwbox ] && /usr/bin/kwbox hotplug
+f=/sys/module/drm/parameters/vblankoffdelay
+[ -w $f ] && echo 100 > $f
+exit 0

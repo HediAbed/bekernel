@@ -1,0 +1,28 @@
+[package]
+name = "bekernel-host-machine"
+edition.workspace = true
+rust-version.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+build = "../build.rs"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+device-block = { path = "../../devices/block" }
+device-kit.workspace = true
+device-wasi = { path = "../../devices/wasi" }
+host-browser.workspace = true
+host-core.workspace = true
+kernel-abi.workspace = true
+kernel-image.workspace = true
+thiserror.workspace = true
+
+[features]
+default = ["entry"]
+entry = []
+
+[lints]
+workspace = true

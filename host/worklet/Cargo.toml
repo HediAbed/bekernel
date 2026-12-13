@@ -1,0 +1,16 @@
+[package]
+name = "bekernel-host-worklet"
+edition.workspace = true
+rust-version.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+host-core.workspace = true
+
+[lints]
+workspace = true

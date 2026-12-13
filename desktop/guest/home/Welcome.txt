@@ -1,0 +1,32 @@
+Welcome to bekernel
+
+This desktop runs Debian 13 with Xfce.
+
+Files
+
+The browser stores files and installed programs on the user's computer.
+Clearing the site data deletes them.
+
+To restore the original desktop, run the following command in a terminal and
+then reload the page. Installed programs, settings, and files in the home
+directory are moved to a directory in /data/distros.
+
+    sudo kw-overlay discard
+
+Programs
+
+To install a program, run the following commands in a terminal:
+
+    sudo apt update
+    sudo apt install <package>
+
+Clipboard
+
+Text can be copied between the desktop and the user's computer. The browser
+can ask for permission to access the clipboard.
+
+Sound
+
+Sound starts with the first click or key press on the desktop.
+
+To stop this file from opening at each start, delete it.

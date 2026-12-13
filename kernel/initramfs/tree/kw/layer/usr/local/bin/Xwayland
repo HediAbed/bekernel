@@ -1,0 +1,21 @@
+#!/run/kw-lower/bin/busybox sh
+
+real=/usr/bin/Xwayland
+[ -x $real ] || { echo "Xwayland: not installed (Debian: sudo apt-get install xwayland)" >&2; exit 127; }
+d=
+for a; do case $a in :[0-9]*) d=${a#:}; break ;; esac; done
+if [ -n "$d" ] && [ -x /usr/bin/xsetroot ] && [ ! -e "/tmp/.X11-unix/X$d" ]; then
+	(
+		i=0
+		while [ ! -S "/tmp/.X11-unix/X$d" ]; do
+			i=$((i + 1))
+			[ $i -gt 300 ] && exit 0
+			sleep 0.1
+		done
+		DISPLAY=:$d /usr/bin/xsetroot -cursor_name left_ptr 2>/dev/null
+	) </dev/null >/dev/null 2>&1 &
+fi
+if [ ! -e /usr/lib/aarch64-linux-gnu/libEGL.so.1 ] && [ ! -e /usr/lib/libEGL.so.1 ]; then
+	case " $* " in *" -shm "*) ;; *) set -- "$@" -shm ;; esac
+fi
+exec $real "$@"

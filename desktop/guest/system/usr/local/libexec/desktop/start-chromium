@@ -1,0 +1,26 @@
+#!/bin/sh
+set -eu
+
+chromium_binary=/usr/lib/chromium/chromium
+chromium_wrapper=/usr/bin/chromium
+chromium_config=/etc/chromium.d
+chromium_desktop_file=chromium.desktop
+debian_release="built on Debian GNU/Linux 13 (trixie)"
+shared_memory_flag=--disable-dev-shm-usage
+remote_extensions_flag=--enable-remote-extensions
+no_extensions_flag=--load-extension=
+wayland_flag=--ozone-platform=wayland
+
+CHROMIUM_FLAGS=""
+. "$chromium_config/apikeys"
+. "$chromium_config/default-flags"
+. "$chromium_config/desktop"
+CHROMIUM_FLAGS="$CHROMIUM_FLAGS $shared_memory_flag $remote_extensions_flag $no_extensions_flag"
+[ -z "${WAYLAND_DISPLAY:-}" ] || CHROMIUM_FLAGS="$CHROMIUM_FLAGS $wayland_flag"
+
+export CHROMIUM_FLAGS
+export CHROME_WRAPPER=$chromium_wrapper
+export CHROME_DESKTOP=$chromium_desktop_file
+export CHROME_VERSION_EXTRA=$debian_release
+
+exec "$chromium_binary" $CHROMIUM_FLAGS "$@"

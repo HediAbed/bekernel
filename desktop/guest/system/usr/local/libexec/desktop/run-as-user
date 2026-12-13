@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+
+. /usr/local/libexec/desktop/settings.sh
+
+usage_exit=2
+min_args=1
+[ "$#" -ge "$min_args" ] || { echo "usage: $0 COMMAND [ARGUMENT...]" >&2; exit "$usage_exit"; }
+
+exec setpriv --reuid="$session_user" --regid="$session_user" --init-groups -- env -i \
+	HOME="$session_home" USER="$session_user" LOGNAME="$session_user" SHELL=/bin/bash \
+	PATH=/usr/local/bin:/usr/bin:/bin LANG=C.UTF-8 XDG_RUNTIME_DIR="$session_runtime_dir" \
+	XDG_SESSION_TYPE=wayland XDG_SESSION_CLASS=user XDG_CURRENT_DESKTOP=XFCE XDG_SESSION_DESKTOP=xfce \
+	LIBSEAT_BACKEND=noop WLR_RENDERER=pixman WLR_NO_HARDWARE_CURSORS=1 PIXMAN_DISABLE=arm-neon NO_AT_BRIDGE=1 \
+	"$@"

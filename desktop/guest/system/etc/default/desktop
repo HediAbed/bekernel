@@ -1,0 +1,5 @@
+session_user=user
+session_groups=audio,video,input,render
+wayland_display=wayland-0
+text_editor=mousepad
+open_at_login=/home/user/Welcome.txt

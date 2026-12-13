@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+real_xdg_open=/usr/bin/xdg-open
+
+if [ "$#" -eq 1 ]; then
+	case $1 in
+	http://* | https://*) exec gio open "$1" ;;
+	esac
+fi
+exec "$real_xdg_open" "$@"

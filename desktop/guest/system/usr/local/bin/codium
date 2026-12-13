@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+
+codium_binary=/usr/share/codium/codium
+codium_cli=/usr/share/codium/bin/codium
+root_uid=0
+
+use_cli() {
+	exec "$codium_cli" "$@"
+}
+
+[ -z "${VSCODE_IPC_HOOK_CLI:-}" ] || use_cli "$@"
+[ "$(id -u)" -ne "$root_uid" ] || use_cli "$@"
+for argument in "$@"; do
+	case $argument in
+	-*) use_cli "$@" ;;
+	esac
+	[ -e "$argument" ] || use_cli "$@"
+done
+
+export VSCODE_CLI=1 ELECTRON_NO_ATTACH_CONSOLE=1
+exec setsid --fork "$codium_binary" "$@" >/dev/null 2>&1 </dev/null

@@ -1,0 +1,24 @@
+[package]
+name = "bekernel-host-tests"
+edition.workspace = true
+rust-version.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+build = "../build.rs"
+
+[lib]
+crate-type = ["cdylib"]
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+device-block = { path = "../../devices/block" }
+device-kit.workspace = true
+host-browser.workspace = true
+host-core.workspace = true
+host-machine.workspace = true
+host-page.workspace = true
+serde_json.workspace = true
+wat.workspace = true
+
+[lints]
+workspace = true

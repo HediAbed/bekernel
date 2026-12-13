@@ -1,0 +1,171 @@
+#!/usr/bin/perl
+use strict;
+use warnings;
+use IO::Select;
+use Socket qw(SOCK_STREAM);
+
+use constant {
+	AF_VSOCK => 40,
+	HOST_CID => 2,
+	CLIPBOARD_PORT => 1024,
+	VSOCK_ADDRESS_LAYOUT => "S S L L a4",
+	NO_RESERVED => 0,
+	NO_PADDING => "",
+	NO_PROTOCOL => 0,
+	LENGTH_LAYOUT => "V",
+	LENGTH_BYTES => 4,
+	MAX_TEXT_BYTES => 1048576,
+	READ_BYTES => 65536,
+	RECONNECT_DELAY_S => 2,
+	MAX_EXPECTED_ECHOES => 16,
+	FRAME_MODE => "--frame",
+	WATCHED_TYPE => "text",
+	COPIED_TYPE => "text/plain",
+};
+
+my @expected_echoes;
+
+sub frame_of {
+	my ($text) = @_;
+	return pack(LENGTH_LAYOUT, length $text) . $text;
+}
+
+sub write_all {
+	my ($handle, $bytes) = @_;
+	my $offset = 0;
+	while ($offset < length $bytes) {
+		my $written = syswrite($handle, $bytes, length($bytes) - $offset, $offset) or return 0;
+		$offset += $written;
+	}
+	return 1;
+}
+
+sub take_frames {
+	my ($buffer) = @_;
+	my @frames;
+	while (length($$buffer) >= LENGTH_BYTES) {
+		my $length = unpack(LENGTH_LAYOUT, $$buffer);
+		die "frame of $length bytes announced\n" if $length > MAX_TEXT_BYTES;
+		last if length($$buffer) < LENGTH_BYTES + $length;
+		push @frames, substr($$buffer, LENGTH_BYTES, $length);
+		substr($$buffer, 0, LENGTH_BYTES + $length) = "";
+	}
+	return @frames;
+}
+
+sub forward_changed_text {
+	binmode STDIN;
+	my $length = read(STDIN, my $text, MAX_TEXT_BYTES + 1) // 0;
+	return if $length == 0;
+	if ($length > MAX_TEXT_BYTES) {
+		print STDERR "share-clipboard: text larger than " . MAX_TEXT_BYTES . " bytes not shared\n";
+		return;
+	}
+	return unless utf8::decode(my $probe = $text);
+	write_all(\*STDOUT, frame_of($text));
+}
+
+sub connect_to_host {
+	socket(my $socket, AF_VSOCK, SOCK_STREAM, NO_PROTOCOL) or return;
+	my $address = pack(VSOCK_ADDRESS_LAYOUT, AF_VSOCK, NO_RESERVED, CLIPBOARD_PORT, HOST_CID, NO_PADDING);
+	return connect($socket, $address) ? $socket : undef;
+}
+
+sub start_watching {
+	pipe(my $changes, my $changes_writer) or die "pipe: $!\n";
+	my $watcher = fork() // die "fork: $!\n";
+	if ($watcher == 0) {
+		close $changes;
+		open(STDOUT, ">&", $changes_writer) or die "stdout: $!\n";
+		exec("wl-paste", "--type", WATCHED_TYPE, "--watch", $0, FRAME_MODE) or die "wl-paste: $!\n";
+	}
+	close $changes_writer;
+	return ($watcher, $changes);
+}
+
+sub stop_watching {
+	my ($watcher) = @_;
+	kill "TERM", $watcher;
+	waitpid($watcher, 0);
+}
+
+sub expect_echo {
+	my ($text) = @_;
+	push @expected_echoes, $text;
+	shift @expected_echoes if @expected_echoes > MAX_EXPECTED_ECHOES;
+}
+
+sub is_echo {
+	my ($text) = @_;
+	for my $index (0 .. $#expected_echoes) {
+		next unless $expected_echoes[$index] eq $text;
+		splice(@expected_echoes, 0, $index + 1);
+		return 1;
+	}
+	return 0;
+}
+
+sub apply_text {
+	my ($socket, $text) = @_;
+	expect_echo($text);
+	if (open(my $copy, "|-", "wl-copy", "--type", COPIED_TYPE)) {
+		print $copy $text;
+		close $copy;
+	}
+	return write_all($socket, frame_of(""));
+}
+
+sub relay_change {
+	my ($socket, $text) = @_;
+	return is_echo($text) || write_all($socket, frame_of($text));
+}
+
+sub read_frames {
+	my ($handle, $buffer) = @_;
+	my $count = sysread($handle, my $chunk, READ_BYTES);
+	return unless $count;
+	$$buffer .= $chunk;
+	return [take_frames($buffer)];
+}
+
+sub serve {
+	my ($socket, $changes) = @_;
+	my $select = IO::Select->new($socket, $changes);
+	my %buffers = (fileno($socket) => "", fileno($changes) => "");
+	while (my @ready = $select->can_read) {
+		for my $handle (@ready) {
+			my $texts = read_frames($handle, \$buffers{fileno($handle)}) or return;
+			for my $text (@$texts) {
+				my $ok = $handle == $socket ? $text eq "" || apply_text($socket, $text) : relay_change($socket, $text);
+				return unless $ok;
+			}
+		}
+	}
+}
+
+sub greet_host {
+	my ($socket) = @_;
+	return write_all($socket, frame_of(""));
+}
+
+sub run_session {
+	my ($socket) = @_;
+	return close $socket unless greet_host($socket);
+	my ($watcher, $changes) = start_watching();
+	eval { serve($socket, $changes) };
+	print STDERR "share-clipboard: $@" if $@;
+	close $socket;
+	stop_watching($watcher);
+}
+
+if (@ARGV && $ARGV[0] eq FRAME_MODE) {
+	forward_changed_text();
+	exit;
+}
+
+$SIG{PIPE} = "IGNORE";
+while (1) {
+	my $socket = connect_to_host();
+	run_session($socket) if $socket;
+	sleep(RECONNECT_DELAY_S);
+}

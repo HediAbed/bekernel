@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<labwc_config>
+  <theme>
+    <name>Greybird-dark</name>
+    <cornerRadius>4</cornerRadius>
+    <font name="DejaVu Sans" size="10"/>
+  </theme>
+  <desktops number="1"/>
+  <keyboard>
+    <default/>
+    <keybind key="W-Return">
+      <action name="Execute" command="xfce4-terminal"/>
+    </keybind>
+    <keybind key="W-q">
+      <action name="Close"/>
+    </keybind>
+    <keybind key="A-Tab">
+      <action name="NextWindow"/>
+    </keybind>
+    <keybind key="W-Tab">
+      <action name="ToggleMaximize"/>
+    </keybind>
+  </keyboard>
+</labwc_config>

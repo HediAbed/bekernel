@@ -1,0 +1,69 @@
+[kernel]
+bundle = "kernel/bekernel.wasm"
+abi = "kernel/abi.json"
+smp_abi = "kernel/abi-smp.json"
+build_script = "kernel/build/build.sh"
+initramfs = "kernel/parts/initramfs.cpio"
+datadisk = "kernel/parts/datadisk.kwsparse.gz"
+sources = ["kernel/build", "kernel/linker", "kernel/linux", "kernel/patches", "kernel/parts"]
+
+[emulator]
+kernel_package = "kwemu-kernel"
+packages = ["kwemu-state", "kwemu-decode", "kwemu-exec", "kwemu-mmu", "kwemu-interp", "kwemu-jit", "kwemu-kernel"]
+
+[image]
+layers = "artifacts/layers"
+suites = ["memory", "sound_refused", "vscodium", "chromium", "layers", "kernel_functions", "desktop", "input"]
+timed_suites = ["service", "sound"]
+
+[image.apt_snapshot]
+debian = "20261206T204446Z"
+security = "20261206T145330Z"
+
+[image.cache]
+directory = "~/.cache/bekernel"
+limit_gib = 16
+
+[[erofs.package]]
+url = "https://snapshot.debian.org/archive/debian/20261206T204446Z/pool/main/e/erofs-utils/erofs-utils_1.8.6-1_amd64.deb"
+sha256 = "81042b8c0c3eb63699aa7d0763dceedc675a747d9f5cfebf914b4160233f411e"
+
+[[erofs.package]]
+url = "https://snapshot.debian.org/archive/debian/20261206T204446Z/pool/main/libz/libzstd/libzstd1_1.5.7%2Bdfsg-1_amd64.deb"
+sha256 = "2f6a2aeacfc925eba8b00ac9139bc4bfccf8cacb09eb93de067074b26948eef9"
+
+[[erofs.package]]
+url = "https://snapshot.debian.org/archive/debian/20261206T204446Z/pool/main/l/lz4/liblz4-1_1.10.0-4_amd64.deb"
+sha256 = "c31ec4c7c82755a38b2f3fe066fc0c5518cc91a601a268fbcd19bdacb1f22e1e"
+
+[[erofs.package]]
+url = "https://snapshot.debian.org/archive/debian/20261206T204446Z/pool/main/x/xz-utils/liblzma5_5.8.1-1%2Bdeb13u2_amd64.deb"
+sha256 = "b38acab30f295bf1066a6632e31cbd0a1980f2924b38040cda131d5dea5384ec"
+
+[[erofs.package]]
+url = "https://snapshot.debian.org/archive/debian/20261206T204446Z/pool/main/libs/libselinux/libselinux1_3.8.1-1_amd64.deb"
+sha256 = "68bb8d32bd8d6d7d2f5952a169db03d1484b46ae1e52abccdec42a19dccea5d5"
+
+[[erofs.package]]
+url = "https://snapshot.debian.org/archive/debian/20261206T204446Z/pool/main/u/util-linux/libuuid1_2.41.5-0%2Bdeb13u1_amd64.deb"
+sha256 = "c1bf4c4c3ff48c57fabf93307dfb56996b60cfa33927afc4158b5db36fb2721e"
+
+[[erofs.package]]
+url = "https://snapshot.debian.org/archive/debian/20261206T204446Z/pool/main/libd/libdeflate/libdeflate0_1.23-2_amd64.deb"
+sha256 = "5fe37fb79d53f5c91da6ba3ac4c1a8453e1f2b1ff0e0ea45189c5338bbfdbf82"
+
+[[erofs.package]]
+url = "https://snapshot.debian.org/archive/debian/20261206T204446Z/pool/main/x/xxhash/libxxhash0_0.8.3-2_amd64.deb"
+sha256 = "81da7064d56fc044f5db4bb3c1e80ff50a4986dcbbf80d958eeca565b44c157f"
+
+[[erofs.package]]
+url = "https://snapshot.debian.org/archive/debian/20261206T204446Z/pool/main/p/pcre2/libpcre2-8-0_10.46-1%7Edeb13u3_amd64.deb"
+sha256 = "e226f661d918f04daf38cdbc4806b7ed7d6ef95c7eb0ade692fc350e31970040"
+
+[[erofs.package]]
+url = "https://snapshot.debian.org/archive/debian/20261206T204446Z/pool/main/g/glibc/libc6_2.41-12%2Bdeb13u5_amd64.deb"
+sha256 = "b59b0625cd1a791375d40dab23a4d5d3d0641e3d0a773501becdc3725b7f99cf"
+
+[[erofs.package]]
+url = "https://snapshot.debian.org/archive/debian/20261206T204446Z/pool/main/z/zlib/zlib1g_1.3.dfsg%2Breally1.3.1-1%2Bdeb13u1_amd64.deb"
+sha256 = "8c27c342230503b73dfde629642c3b352e87b554e06d60cf58772f236a305ceb"

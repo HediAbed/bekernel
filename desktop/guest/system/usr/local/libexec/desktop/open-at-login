@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+
+. /usr/local/libexec/desktop/settings.sh
+
+for file in $open_at_login; do
+	[ -r "$file" ] || continue
+	"$text_editor" "$file" &
+done
+wait

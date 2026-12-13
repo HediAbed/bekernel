@@ -1,0 +1,20 @@
+[package]
+name = "bekernel-host-browser"
+edition.workspace = true
+rust-version.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "host_browser"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+device-kit.workspace = true
+device-net-stack = { path = "../../devices/net-stack" }
+device-virtio = { path = "../../devices/virtio" }
+device-wasi = { path = "../../devices/wasi" }
+host-core.workspace = true
+
+[lints]
+workspace = true

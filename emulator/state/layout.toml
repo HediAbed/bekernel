@@ -1,0 +1,518 @@
+[values]
+cpu_size_limit = 10485760
+abi_version = 5
+page_shift = 12
+dtlb_entries = 1024
+exec_tlb_sets = 1024
+block_sets = 8192
+transfer_sets = 4096
+transfer_pages = 16384
+blocks = 32768
+op_slots = 458752
+marks = 4096
+ten_default = 131072
+ten_renumber = 4026531840
+max_ops = 192
+max_block = 64
+gen_words_n = 256
+op_gone = 4294967295
+code_flag = "0x8000000000000000"
+invalid_tag = "0xffffffffffffffff"
+no_tgen = "0xffffffffffffffff"
+mark_wild = "0xffffffffffffffff"
+npool = 1024
+max_members = 16
+buf_size = 32768
+max_jl = 36028797018963968
+never = 0
+compiled = 2147483648
+ref_bit = 1073741824
+entered_bit = 536870912
+member_shift = 16
+slot_mask = 65535
+page_closed = "0x8000000000000000"
+drop_ring = 3
+drop_other = 4
+code_done = 64
+code_done_side = 65
+code_done_stop = 66
+code_side = 128
+generic_retired = 0
+generic_hand_back = 1
+generic_end_block = 2
+slot_sp = 31
+slot_zr = 32
+slot_nzcv = 33
+slot_tpidr = 35
+slot_v0 = 36
+ev_budget = 0
+ev_syscall = 1
+ev_fault = 2
+ev_illegal = 3
+ev_breakpoint = 4
+ev_misaligned = 5
+ev_interrupt = 6
+ev_counter = 256
+stop_none = 0
+stop_entry = 1
+stop_reference = 2
+stop_decoded = 3
+stop_compiled = 4
+stop_budget = 5
+isa_aes = 1
+isa_pmull = 2
+isa_sha1 = 4
+isa_sha2 = 8
+isa_crc32 = 16
+isa_lse = 32
+isa_sha512 = 64
+isa_sha3 = 128
+
+[kinds]
+names = [
+    "nop",
+    "movi",
+    "movk",
+    "mov",
+    "add_i",
+    "adds_i",
+    "logic_i",
+    "ands_i",
+    "addsub_r",
+    "addsubs_r",
+    "add_rr",
+    "adds_rr",
+    "logic_r",
+    "ands_r",
+    "logic_ror",
+    "ubfm",
+    "sbfm",
+    "bfm",
+    "extr",
+    "lslv",
+    "lsrv",
+    "asrv",
+    "rorv",
+    "csel",
+    "ccmp",
+    "madd",
+    "maddl",
+    "umulh",
+    "smulh",
+    "udiv",
+    "sdiv",
+    "rev1",
+    "adc",
+    "ldr8_i",
+    "ldr16_i",
+    "ldr32_i",
+    "ldr64_i",
+    "ldr8_w",
+    "ldr16_w",
+    "ldr32_w",
+    "ldr64_w",
+    "ldr8_r",
+    "ldr16_r",
+    "ldr32_r",
+    "ldr64_r",
+    "str8_i",
+    "str16_i",
+    "str32_i",
+    "str64_i",
+    "str8_w",
+    "str16_w",
+    "str32_w",
+    "str64_w",
+    "str8_r",
+    "str16_r",
+    "str32_r",
+    "str64_r",
+    "ldp32",
+    "ldp64",
+    "ldp32_w",
+    "ldp64_w",
+    "stp32",
+    "stp64",
+    "stp32_w",
+    "stp64_w",
+    "ldr_v",
+    "ldr_q_i",
+    "ldr_q_w",
+    "ldr_q_r",
+    "str_q_i",
+    "str_q_w",
+    "str_q_r",
+    "ldp_q",
+    "ldp_q_w",
+    "stp_q",
+    "stp_q_w",
+    "bcond_x",
+    "cbz_x",
+    "tbz_x",
+    "b_f",
+    "bl_f",
+    "bcond",
+    "cbz",
+    "tbz",
+    "b",
+    "bl",
+    "br",
+    "blr",
+    "goto",
+    "generic",
+]
+
+[types.Cpu]
+size = 9646848
+align = 8
+
+[types.Cpu.offsets]
+phys_base = 0
+pgd = 8
+irq_pending = 16
+budget = 24
+icount = 32
+ev = 40
+jit_busy = 64
+flush_all = 68
+priv = 72
+
+[types.Event]
+size = 24
+align = 8
+
+[types.Event.offsets]
+kind = 0
+access = 4
+addr = 8
+insn = 16
+
+[types.CpuPrivate]
+size = 9646776
+align = 8
+
+[types.CpuPrivate.offsets]
+hart = 0
+fault_addr = 40
+fault_access = 48
+smc = 52
+gen = 56
+ops_used = 64
+nursery = 72
+ten_head = 80
+ten_tail = 88
+ten_mask = 96
+stats = 104
+tlb_r = 1728
+tlb_w = 18112
+tlb_x = 34496
+marks = 100032
+blocks = 165568
+victim = 2000576
+ops = 2008768
+jit = 9348800
+a64 = 9498944
+counters = 9499000
+chain = 9499216
+
+[types.Hart]
+size = 40
+align = 8
+
+[types.Hart.offsets]
+resv = 0
+trap = 8
+_pad = 12
+trap_val = 16
+resv_val = 24
+fence_word = 32
+_pad2 = 36
+
+[types.Stats]
+size = 1624
+align = 8
+
+[types.Stats.offsets]
+lookups_slow = 0
+revalidated = 8
+decoded = 16
+resets = 24
+faults = 32
+flushes = 40
+straddles = 48
+walks_r = 56
+walks_w = 64
+walks_x = 72
+code_stores = 80
+op_hist = 88
+jit = 1624
+
+[types.Tlb]
+size = 16
+align = 8
+
+[types.Tlb.offsets]
+tag = 0
+add = 8
+
+[types.XTlb]
+size = 32
+align = 8
+
+[types.XTlb.offsets]
+tag = 0
+add = 8
+gen = 16
+flags = 24
+
+[types.Mark]
+size = 16
+align = 8
+
+[types.Mark.offsets]
+key = 0
+mask = 8
+
+[types.Transfer]
+size = 16
+align = 8
+
+[types.Transfer.offsets]
+pc = 0
+info = 8
+
+[types.Chain]
+size = 147560
+align = 8
+
+[types.Chain.offsets]
+sets = 0
+cur_slot = 131072
+dirty = 131076
+stamp = 131080
+pages = 131088
+clears = 147472
+
+[types.Slot]
+size = 16
+align = 8
+
+[types.Slot.offsets]
+lo = 0
+hi = 8
+
+[types.Block]
+size = 56
+align = 8
+
+[types.Block.offsets]
+pc = 0
+tgen = 8
+host = 16
+end_pc = 24
+op = 32
+n = 36
+ninsn = 38
+mask = 40
+jx = 48
+
+[types.BlockState]
+size = 8
+align = 4
+
+[types.BlockState.offsets]
+st = 0
+hits = 4
+
+[types.JitState]
+size = 150144
+align = 8
+
+[types.JitState.offsets]
+caps = 0
+threshold = 4
+zero = 8
+last_stub = 12
+hand = 16
+max_bytes = 20
+region_max = 24
+grow_threshold = 28
+cur = 32
+grows = 40
+exit_grows = 48
+members_total = 56
+compiles = 64
+frees = 72
+entries = 80
+handbacks = 88
+fails = 96
+shortened = 104
+skips = 112
+evictions = 120
+owner = 128
+members = 4224
+member_op = 36992
+page = 102528
+size = 110720
+aes = 112768
+buf = 117376
+
+[types.AesTab]
+size = 4608
+align = 4
+
+[types.AesTab.offsets]
+te = 0
+td = 1024
+im = 2048
+s = 3072
+is = 3328
+mc = 3584
+
+[types.A64Private]
+size = 56
+align = 8
+
+[types.A64Private.offsets]
+isa = 0
+excl_size = 8
+fault = 12
+excl_val2 = 16
+seen_epoch = 24
+epoch_ptr = 32
+stop_tier = 40
+_stop_pad = 44
+stop_block = 48
+
+[types.Counters]
+size = 216
+align = 8
+
+[types.Counters.offsets]
+module_insns = 0
+module_bytes = 8
+block_evicted = 16
+returns = 24
+generic_group = 56
+link = 136
+mem_checks = 144
+mem_shared = 152
+hops_direct = 160
+hops_dispatched = 168
+block_replaced = 176
+chain_hits = 184
+chain_misses = 192
+set_pgd_calls = 200
+retire_all_calls = 208
+
+[types.Registers]
+size = 800
+align = 16
+
+[types.Registers.offsets]
+x = 0
+sp = 248
+pc = 256
+nzcv = 264
+fpcr = 268
+fpsr = 272
+_pad = 276
+tpidr_el0 = 280
+v = 288
+
+[types.Op]
+size = 16
+align = 8
+
+[types.Op.offsets]
+h = 0
+a = 1
+b = 2
+c = 3
+d = 4
+e = 5
+f = 6
+g = 7
+imm = 8
+
+[host]
+link = ["Cpu.priv", "CpuPrivate.counters", "Counters.link"]
+
+[[host.groups]]
+via = []
+type = "Cpu"
+scalars = ["icount"]
+
+[[host.groups]]
+via = ["Cpu.priv", "CpuPrivate.stats"]
+type = "Stats"
+scalars = [
+    "lookups_slow",
+    "revalidated",
+    "decoded",
+    "resets",
+    "faults",
+    "flushes",
+    "straddles",
+    "walks_r",
+    "walks_w",
+    "walks_x",
+    "code_stores",
+]
+arrays = [{ field = "op_hist", name = "handback", elements = "kinds" }]
+
+[[host.groups]]
+via = ["Cpu.priv", "CpuPrivate.jit"]
+type = "JitState"
+scalars = [
+    "grows",
+    "exit_grows",
+    "members_total",
+    "compiles",
+    "frees",
+    "entries",
+    "handbacks",
+    "fails",
+    "shortened",
+    "skips",
+    "evictions",
+]
+
+[[host.groups]]
+via = ["Cpu.priv", "CpuPrivate.counters"]
+type = "Counters"
+scalars = ["module_insns", "module_bytes", "block_evicted", "mem_checks", "mem_shared", "hops_direct", "hops_dispatched", "block_replaced", "chain_hits", "chain_misses", "set_pgd_calls", "retire_all_calls"]
+arrays = [
+    { field = "returns", name = "returns", elements = ["done", "done_side", "stop", "side"] },
+    { field = "generic_group", name = "generic", elements = [
+        "unallocated",
+        "dp_imm",
+        "branch",
+        "ldst",
+        "simd_ldst",
+        "dp_reg",
+        "fp",
+        "simd_move",
+        "simd_arith",
+        "crypto",
+    ] },
+]
+
+[[host.groups]]
+via = ["Cpu.priv", "CpuPrivate.chain"]
+type = "Chain"
+arrays = [
+    { field = "clears", name = "clear", elements = [
+        "address_space_switch",
+        "flush_all",
+        "flush_range",
+        "retire_all",
+        "code_store",
+        "invalidate_marked_page",
+        "invalidate_held_page",
+        "nursery_reset",
+        "tenured_reset",
+        "cache_reset",
+        "host_reset",
+    ] },
+]

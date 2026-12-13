@@ -1,0 +1,15 @@
+#!/run/kw-lower/bin/busybox sh
+PATH=/run/kw-lower/bin
+action=$(cat /run/kw-shutdown 2>/dev/null)
+case $action in poweroff|reboot|halt) ;; *) action= ;; esac
+data=
+mountpoint -q /data && data=1
+if [ -n "$data$action" ]; then
+	kill -TERM -1 2>/dev/null
+	sleep 0.2
+	kill -KILL -1 2>/dev/null
+fi
+[ -z "$data" ] || /usr/lib/kw/data-stop
+sync
+[ -z "$action" ] || exec busybox "$action" -f
+exit 0
