@@ -59,7 +59,7 @@ The repository includes a compiled kernel. To build the kernel from source, run 
 - **Linux kernel:** Runs in the browser as WebAssembly and manages the Debian programs.
 - **Emulator:** Implements an ARM CPU in software and runs unmodified Debian packages. It compiles frequently executed code to WebAssembly to improve performance.
 - **Virtual devices:** Provide the desktop with a screen, keyboard, mouse, sound, clipboard, disks and a network card.
-- **Backend:** Serves the web page and the desktop image to the browser, and connects the desktop to the internet. Connections to private networks and to port 25 (SMTP) are blocked.
+- **Backend:** Serves the web page and the desktop image to the browser, and connects the desktop to the internet. The backend blocks connections to private networks and to port 25 (SMTP).
 
 Installed programs, settings, and files are saved in the browser's storage. Clearing the site data deletes them. The browser can also delete them if the computer is low on disk space.
 
